@@ -4,6 +4,7 @@ import { PiuSnooze, piuSnoozeDuration } from "./piu-snooze/PiuSnooze";
 import { NurseryBrand, nurseryDuration } from "./nursery/NurseryBrand";
 import { Basslila, basslilaDuration } from "./basslila/Basslila";
 import { HeroLoop, HeroLoopPhone, heroLoopDuration } from "./hero/HeroLoop";
+import { HeroLoop2, HeroLoop2Phone, heroLoop2Duration } from "./hero2/HeroLoop2";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -52,6 +53,25 @@ export const RemotionRoot: React.FC = () => {
         fps={30}
         width={1920}
         height={1080}
+      />
+      {/* The one-shape hero loop: a single canvas, draw(t), 120 BPM. */}
+      <Composition
+        id="HeroLoop2"
+        component={HeroLoop2}
+        durationInFrames={heroLoop2Duration}
+        fps={60}
+        width={1920}
+        height={1080}
+      />
+      {/* 1280 wide so 3x phones (a ~390px band is ~1170 device px) don't
+          upscale it; draw() scales everything from the 1920 basis. */}
+      <Composition
+        id="HeroLoop2Phone"
+        component={HeroLoop2Phone}
+        durationInFrames={heroLoop2Duration}
+        fps={60}
+        width={1280}
+        height={720}
       />
     </>
   );

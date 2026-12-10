@@ -483,7 +483,10 @@ a { color: inherit; text-decoration: none; }
   height: 100%;
   object-fit: cover;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out, ease-out);
 }
+.video-intro-video.is-playing { opacity: 1; }
 
 .video-intro::after {
   /* Soft fade at the seam so the cut into the headline section below doesn't feel abrupt. */
