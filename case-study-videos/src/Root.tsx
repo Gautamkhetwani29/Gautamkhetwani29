@@ -4,6 +4,7 @@ import { PiuSnooze, piuSnoozeDuration } from "./piu-snooze/PiuSnooze";
 import { NurseryBrand, nurseryDuration } from "./nursery/NurseryBrand";
 import { Basslila, basslilaDuration } from "./basslila/Basslila";
 import { HeroLoop, HeroLoopPhone, heroLoopDuration } from "./hero/HeroLoop";
+import { PiuSnooze2, PiuSnooze2Phone, piuSnooze2Duration } from "./piu2/PiuSnooze2";
 import { HeroLoop2, HeroLoop2Phone, heroLoop2Duration } from "./hero2/HeroLoop2";
 
 export const RemotionRoot: React.FC = () => {
@@ -73,6 +74,9 @@ export const RemotionRoot: React.FC = () => {
         width={1280}
         height={720}
       />
+      {/* Piu Snooze case study, one-shape version. */}
+      <Composition id="PiuSnooze2" component={PiuSnooze2} durationInFrames={piuSnooze2Duration} fps={60} width={1920} height={1080} />
+      <Composition id="PiuSnooze2Phone" component={PiuSnooze2Phone} durationInFrames={piuSnooze2Duration} fps={60} width={1280} height={720} />
     </>
   );
 };

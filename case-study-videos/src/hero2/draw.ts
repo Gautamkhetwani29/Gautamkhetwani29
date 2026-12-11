@@ -136,16 +136,16 @@ const press = (t: number) =>
 
 type Ctx = CanvasRenderingContext2D;
 
-const setBlur = (ctx: Ctx, px: number) => {
+export const setBlur = (ctx: Ctx, px: number) => {
   ctx.filter = px > 0.05 ? `blur(${px.toFixed(2)}px)` : "none";
 };
 
-const font = (ctx: Ctx, size: number, weight: number, family: string, ls = 0) => {
+export const font = (ctx: Ctx, size: number, weight: number, family: string, ls = 0) => {
   ctx.font = `${weight} ${size}px ${family}`;
   ctx.letterSpacing = `${ls}px`;
 };
 
-const text = (
+export const text = (
   ctx: Ctx,
   s: string,
   x: number,
@@ -174,7 +174,7 @@ const text = (
   ctx.restore();
 };
 
-const measure = (ctx: Ctx, s: string, size: number, weight: number, family: string, ls = 0) => {
+export const measure = (ctx: Ctx, s: string, size: number, weight: number, family: string, ls = 0) => {
   ctx.save();
   font(ctx, size, weight, family, ls);
   const w = ctx.measureText(s).width;
@@ -182,7 +182,7 @@ const measure = (ctx: Ctx, s: string, size: number, weight: number, family: stri
   return w;
 };
 
-const rr = (ctx: Ctx, x: number, y: number, w: number, h: number, r: number) => {
+export const rr = (ctx: Ctx, x: number, y: number, w: number, h: number, r: number) => {
   ctx.beginPath();
   ctx.roundRect(x, y, Math.max(0, w), Math.max(0, h), Math.max(0, Math.min(r, w / 2, h / 2)));
 };
@@ -998,7 +998,7 @@ function drawButton(ctx: Ctx, t: number, g: P, sans: string) {
 }
 
 // macOS-style pointer, drawn at a fixed on-screen size.
-function drawCursor(ctx: Ctx, x: number, y: number, s: number) {
+export function drawCursor(ctx: Ctx, x: number, y: number, s: number) {
   const pts: [number, number][] = [
     [0, 0],
     [0, 23.5],
