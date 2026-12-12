@@ -1,0 +1,7 @@
+# Netlify response headers. HTML, CSS and JS keep the default
+# (always revalidate) so a deploy shows up straight away; images and
+# videos are big and rarely change, so repeat visits can reuse them.
+/assets/img/*
+  Cache-Control: public, max-age=604800
+/assets/video/*
+  Cache-Control: public, max-age=86400
