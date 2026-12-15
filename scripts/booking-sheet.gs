@@ -10,7 +10,7 @@
  * they are and any missing column is added on the right automatically.
  */
 
-const SHEET_NAME = "Sheet1";
+const SHEET_NAME = "Sheet2";
 
 // Meta Conversions API. The access token is NOT stored in this file: add it
 // under Project Settings > Script properties as META_CAPI_TOKEN. While
@@ -132,7 +132,7 @@ function sendMetaEvent_(d) {
     if (!c || !c.event_name || !c.event_id) return;
     const props = PropertiesService.getScriptProperties();
     const token = props.getProperty("META_CAPI_TOKEN");
-    if (!token) return;
+    if (!token) { console.log("Meta CAPI: META_CAPI_TOKEN is not set, skipping"); return; }
 
     const user = {};
     const email = String(d.email || "").trim().toLowerCase();
@@ -163,10 +163,30 @@ function sendMetaEvent_(d) {
       "https://graph.facebook.com/" + META_GRAPH_VERSION + "/" + META_PIXEL_ID + "/events?access_token=" + encodeURIComponent(token),
       { method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true }
     );
+    // Meta's reply never contains the token, so it is safe to log.
+    console.log("Meta CAPI " + c.event_name + " -> HTTP " + res.getResponseCode() + ": " + res.getContentText());
     if (res.getResponseCode() >= 300) console.error("Meta CAPI " + res.getResponseCode() + ": " + res.getContentText());
   } catch (err) {
     console.error("Meta CAPI failed: " + err);
   }
+}
+
+// Checks the Meta connection without touching the website: pick this in the
+// function menu, click Run, and read Meta's reply in the Execution log below.
+// It sends one test event (it shows in Test events if META_TEST_CODE is set).
+function testMetaConnection() {
+  sendMetaEvent_({
+    name: "Claude Test",
+    email: "connection.test@example.com",
+    whatsapp: "+91 9000000000",
+    capi: {
+      event_name: "Lead",
+      event_id: "connection-test-" + Date.now(),
+      event_time: Math.floor(Date.now() / 1000),
+      event_source_url: "https://gautamkhetwani.com/",
+      user_agent: "Mozilla/5.0",
+    },
+  });
 }
 
 function sha256_(text) {
