@@ -99,6 +99,14 @@ body {
   overflow-x: hidden;
 }
 
+/* overflow-x: hidden on both html and body turns body into a scroll
+   container on iOS Safari: the page then scrolls inside it, momentum
+   stutters and the sticky header jitters. clip trims sideways overflow
+   without creating a scroll container. hidden stays as the fallback. */
+@supports (overflow: clip) {
+  html, body { overflow-x: clip; }
+}
+
 img { max-width: 100%; display: block; }
 
 a { color: inherit; text-decoration: none; }

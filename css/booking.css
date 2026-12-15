@@ -35,6 +35,11 @@
 }
 
 /* ---------- the pop-up shell ---------- */
+/* The phone layout below sets display: flex, which would override the
+   browser hiding a closed <dialog>; it then sat invisibly under the
+   footer and added about a screen of phantom scroll. */
+.book-dialog:not([open]) { display: none !important; }
+
 .book-dialog {
   --pad: 40px;
   width: min(640px, calc(100vw - 24px));

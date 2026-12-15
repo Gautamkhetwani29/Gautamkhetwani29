@@ -357,3 +357,51 @@ h2, h3 {
   border-color: rgba(20, 24, 15, 0.12);
 }
 
+
+/* ---------- phones and touch screens ----------
+   iPhones repaint fixed, masked and blurred layers while scrolling, and
+   on an iPhone 11 that shows as stutter. Phones get the same look built
+   from cheaper parts: a plain ground instead of the fixed glow and dot
+   grid, a gradient fade on the intro video instead of a mask, and
+   near-solid bars instead of live blur. */
+@media (max-width: 760px), (pointer: coarse) {
+  html { background: #0a0f0d; }
+  body::before,
+  body::after { display: none; }
+
+  .video-intro-video { -webkit-mask-image: none; mask-image: none; }
+  .video-intro::after {
+    display: block;
+    background: linear-gradient(180deg, rgba(10, 15, 13, 0) 0%, #0a0f0d 100%);
+  }
+
+  .site-header,
+  .site-header.scrolled {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(8, 11, 10, 0.95);
+  }
+  .hero-photo-tag {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgba(10, 15, 13, 0.88);
+  }
+
+  /* Smaller, cheaper shadows under the glass cards. */
+  :root { --lift: 0 16px 36px -18px rgba(0, 0, 0, 0.7); }
+}
+
+/* Comfortable tap targets, without moving anything visually. */
+@media (pointer: coarse) {
+  .footer-links a,
+  .text-link { min-height: 44px; display: inline-flex; align-items: center; }
+  .brand { min-height: 44px; }
+  .mw-period-btn { min-height: 44px; }
+}
+
+/* The three figures in the final panel sit in one row on phones
+   instead of wrapping two and one. */
+@media (max-width: 560px) {
+  .cta-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center; }
+  .cta-trust-item { align-items: center; }
+}

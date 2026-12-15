@@ -340,6 +340,10 @@
   /* ---------------- Optional GSAP enhancement: subtle hero parallax ---------------- */
   window.addEventListener("load", () => {
     if (prefersReducedMotion) return;
+    // Phones skip these: a scroll-scrubbed glow and two endlessly bobbing
+    // cards keep JavaScript busy every frame, which shows up as stutter
+    // while scrolling on iPhones.
+    if (window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) return;
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
 
     gsap.registerPlugin(ScrollTrigger);
