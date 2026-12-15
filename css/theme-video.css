@@ -405,3 +405,8 @@ h2, h3 {
   .cta-trust { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center; }
   .cta-trust-item { align-items: center; }
 }
+
+/* The intro video now carries a poster of its own first frame, so it
+   shows straight away instead of fading in over an empty band; when the
+   clip starts it picks up from that same frame. */
+.video-intro-video { opacity: 1; }

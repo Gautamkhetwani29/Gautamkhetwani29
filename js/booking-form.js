@@ -164,7 +164,8 @@
     if (!a.brand) missing.push(["your brand or company name", "bookBrand"]);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) missing.push(["a valid email address", "bookEmail"]);
     if (a.phoneDigits.length < 8) missing.push(["your WhatsApp number", "bookPhone"]);
-    if (!a.site || !/\.[a-z]{2,}/i.test(a.site)) missing.push(["your website or store URL", "bookSite"]);
+    // Needs a real domain before the dot: "https://.com" is turned away.
+    if (!/^https?:\/\/[^\s./]+(\.[^\s./]+)*\.[a-z]{2,}(\/\S*)?$/i.test(a.site)) missing.push(["your website or store URL", "bookSite"]);
     return missing;
   };
 
