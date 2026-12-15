@@ -49,8 +49,51 @@
   };
 
   // Meta Pixel. Only fires if the pixel loaded (blockers just skip it).
-  const fbTrack = (name, params) => {
-    try { if (typeof window.fbq === "function") window.fbq("track", name, params || {}); } catch (e) {}
+  // eventId lets Meta match this browser event to the server copy sent
+  // through the Conversions API, so it counts once, not twice.
+  const fbTrack = (name, params, eventId) => {
+    try {
+      if (typeof window.fbq !== "function") return;
+      if (eventId) window.fbq("track", name, params || {}, { eventID: eventId });
+      else window.fbq("track", name, params || {});
+    } catch (e) {}
+  };
+
+  /* ---------- Conversions API (server copy of each event) ----------
+     The browser hands Meta's cookies and a shared event id to the Apps
+     Script, which forwards the event to Meta server to server. That copy
+     still arrives when an ad blocker or iOS stops the pixel. */
+  const newEventId = (prefix) => prefix + "-" + (
+    window.crypto && window.crypto.randomUUID
+      ? window.crypto.randomUUID()
+      : Date.now().toString(36) + Math.random().toString(36).slice(2, 10)
+  );
+  const readCookie = (n) => {
+    const m = document.cookie.match(new RegExp("(?:^|; )" + n + "=([^;]*)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  };
+  const capiBlock = (name, eventId) => ({
+    event_name: name,
+    event_id: eventId,
+    event_time: Math.floor(Date.now() / 1000),
+    event_source_url: window.location.href,
+    fbp: readCookie("_fbp"),
+    fbc: readCookie("_fbc"),
+    user_agent: navigator.userAgent,
+  });
+  // Booking confirmations have no lead row to ride on, so they go on their
+  // own. capiOnly tells the script to forward to Meta and add nothing to
+  // the sheet.
+  const relayCapi = (a, block) => {
+    if (!SHEET_WEB_APP_URL) return;
+    try {
+      fetch(SHEET_WEB_APP_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ capiOnly: true, name: a.name, email: a.email, whatsapp: a.whatsapp, capi: block }),
+      }).catch(() => {});
+    } catch (e) {}
   };
 
   // Hands the pixel the contact details for matching. fbq hashes them in the
@@ -282,7 +325,9 @@
       booked = true;
       const a = collect();
       track("book_strategy_call", { spend: a.spend, support: a.support });
-      fbTrack("Schedule", { content_name: "Strategy call" });
+      const scheduleId = newEventId("schedule");
+      fbTrack("Schedule", { content_name: "Strategy call" }, scheduleId);
+      relayCapi(a, capiBlock("Schedule", scheduleId));
       head.hidden = true;
       progress.hidden = true;
       cal.hidden = true;
@@ -308,6 +353,8 @@
       return;
     }
 
+    const leadId = newEventId("lead");
+
     if (SHEET_WEB_APP_URL) {
       // Apps Script web apps send no CORS headers, so this is fire and
       // forget: the response can't be read, but the row still gets logged.
@@ -327,12 +374,13 @@
           whatsapp: a.whatsapp,
           site: a.site,
           source: "booking-popup",
+          capi: capiBlock("Lead", leadId),
         }),
       }).catch(() => {});
     }
     track("generate_lead", { spend: a.spend, support: a.support });
     fbMatch(a);
-    fbTrack("Lead", { content_name: "Strategy call form" });
+    fbTrack("Lead", { content_name: "Strategy call form" }, leadId);
     showCalendar(a);
   });
 })();

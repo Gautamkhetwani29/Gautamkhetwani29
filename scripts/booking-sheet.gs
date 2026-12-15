@@ -12,6 +12,14 @@
 
 const SHEET_NAME = "Sheet1";
 
+// Meta Conversions API. The access token is NOT stored in this file: add it
+// under Project Settings > Script properties as META_CAPI_TOKEN. While
+// testing, also add META_TEST_CODE (the code from the dataset's Test events
+// tab) and delete it when you go live. Without the token, this part is
+// skipped and leads are still logged as before.
+const META_PIXEL_ID = "2801493300305449";
+const META_GRAPH_VERSION = "v24.0"; // bump if Meta retires it
+
 // Sends you an email for every new lead, so you hear about it straight
 // away. Set to "" to switch the emails off.
 const NOTIFY_EMAIL = "gautamkhetwani29@gmail.com";
@@ -38,6 +46,13 @@ function doPost(e) {
   lock.waitLock(10000); // two leads at the same moment never overwrite each other
   try {
     const data = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+
+    // Booking confirmation: forward to Meta only. No sheet row, no email.
+    if (data.capiOnly) {
+      sendMetaEvent_(data);
+      return json_({ ok: true });
+    }
+
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const sheet = ss.getSheetByName(SHEET_NAME) || ss.getSheets()[0];
     const headers = ensureHeaders_(sheet);
@@ -48,6 +63,8 @@ function doPost(e) {
     sheet.appendRow(row);
 
     if (NOTIFY_EMAIL && data.email) notify_(data);
+    // After the row is saved, so a Meta hiccup can never lose a lead.
+    sendMetaEvent_(data);
     return json_({ ok: true });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -104,6 +121,58 @@ function notify_(d) {
     subject: "New call request: " + (d.brand || d.name || "website lead") + (d.spend ? " (" + d.spend + ")" : ""),
     body: lines.join("\n"),
   });
+}
+
+// Sends one event to Meta's Conversions API. Contact details are normalised
+// and SHA-256 hashed here, as Meta requires. Never throws: any failure is
+// logged and the lead flow carries on.
+function sendMetaEvent_(d) {
+  try {
+    const c = d.capi;
+    if (!c || !c.event_name || !c.event_id) return;
+    const props = PropertiesService.getScriptProperties();
+    const token = props.getProperty("META_CAPI_TOKEN");
+    if (!token) return;
+
+    const user = {};
+    const email = String(d.email || "").trim().toLowerCase();
+    if (email) user.em = [sha256_(email)];
+    const phone = String(d.whatsapp || "").replace(/\D/g, "");
+    if (phone) user.ph = [sha256_(phone)];
+    const parts = String(d.name || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (parts[0]) user.fn = [sha256_(parts[0])];
+    if (parts.length > 1) user.ln = [sha256_(parts[parts.length - 1])];
+    if (c.fbp) user.fbp = String(c.fbp);
+    if (c.fbc) user.fbc = String(c.fbc);
+    if (c.user_agent) user.client_user_agent = String(c.user_agent);
+
+    const event = {
+      event_name: String(c.event_name),
+      event_time: Number(c.event_time) || Math.floor(Date.now() / 1000),
+      event_id: String(c.event_id),
+      event_source_url: String(c.event_source_url || ""),
+      action_source: "website",
+      user_data: user,
+      custom_data: { content_name: c.event_name === "Lead" ? "Strategy call form" : "Strategy call" },
+    };
+    const body = { data: [event] };
+    const testCode = props.getProperty("META_TEST_CODE");
+    if (testCode) body.test_event_code = testCode;
+
+    const res = UrlFetchApp.fetch(
+      "https://graph.facebook.com/" + META_GRAPH_VERSION + "/" + META_PIXEL_ID + "/events?access_token=" + encodeURIComponent(token),
+      { method: "post", contentType: "application/json", payload: JSON.stringify(body), muteHttpExceptions: true }
+    );
+    if (res.getResponseCode() >= 300) console.error("Meta CAPI " + res.getResponseCode() + ": " + res.getContentText());
+  } catch (err) {
+    console.error("Meta CAPI failed: " + err);
+  }
+}
+
+function sha256_(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8)
+    .map((b) => ("0" + (b < 0 ? b + 256 : b).toString(16)).slice(-2))
+    .join("");
 }
 
 function json_(obj) {
