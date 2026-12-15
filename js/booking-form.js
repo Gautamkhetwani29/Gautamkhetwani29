@@ -14,6 +14,8 @@
      and site are kept so the sheet's existing columns keep filling.
    - If Google Analytics (gtag) is on the page, two events fire:
      generate_lead on contact submit, book_strategy_call on booking.
+   - If the Meta Pixel is on the page, the same two moments fire Lead
+     and Schedule.
    ============================================================ */
 (() => {
   const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwq675jRYot5ghU8fmgBrWtzr0J-NB1WDo90VZT9dWwOFFnwckOCOMpcIwK2kAYTm38/exec";
@@ -40,8 +42,29 @@
   let booked = false;
   let calLoadedFor = ""; // prefill signature the calendar was built with
 
+  const PIXEL_ID = "2801493300305449";
+
   const track = (name, params) => {
     try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {}
+  };
+
+  // Meta Pixel. Only fires if the pixel loaded (blockers just skip it).
+  const fbTrack = (name, params) => {
+    try { if (typeof window.fbq === "function") window.fbq("track", name, params || {}); } catch (e) {}
+  };
+
+  // Hands the pixel the contact details for matching. fbq hashes them in the
+  // browser before sending; the raw values never leave the page.
+  const fbMatch = (a) => {
+    try {
+      if (typeof window.fbq !== "function") return;
+      const parts = a.name.split(/\s+/);
+      const user = { em: a.email.toLowerCase(), fn: parts[0].toLowerCase() };
+      if (parts.length > 1) user.ln = parts[parts.length - 1].toLowerCase();
+      const cc = (a.whatsapp.match(/^\+(\d+)/) || [])[1] || "";
+      if (a.phoneDigits) user.ph = cc + a.phoneDigits;
+      window.fbq("init", PIXEL_ID, user);
+    } catch (e) {}
   };
 
   /* ---------- step navigation ---------- */
@@ -259,6 +282,7 @@
       booked = true;
       const a = collect();
       track("book_strategy_call", { spend: a.spend, support: a.support });
+      fbTrack("Schedule", { content_name: "Strategy call" });
       head.hidden = true;
       progress.hidden = true;
       cal.hidden = true;
@@ -307,6 +331,8 @@
       }).catch(() => {});
     }
     track("generate_lead", { spend: a.spend, support: a.support });
+    fbMatch(a);
+    fbTrack("Lead", { content_name: "Strategy call form" });
     showCalendar(a);
   });
 })();
