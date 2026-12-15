@@ -1,0 +1,359 @@
+/* ============================================================
+   THEME: "Hero loop"
+   ------------------------------------------------------------
+   Makes the whole page look like assets/video/hero-loop.mp4.
+   Loaded after style.css, so removing this one file restores the
+   old look exactly.
+
+   The video's rules, taken from case-study-videos/src/hero2/draw.ts:
+   - Ground: near-black #0a0f0d fading to #060908 at the edges, with
+     one barely-there emerald glow and a vignette. No green washes.
+   - Cards: frosted dark glass, lit from above. A top-to-bottom
+     surface (#151d19 -> #0c1210), a faint emerald sheen in the top
+     left corner, a hairline rim brightest on the top edge, and a deep
+     soft shadow.
+   - Type: Geist 500 for words and figures, Geist Mono with wide
+     tracking for small labels. Figures are white.
+   - Green is rationed: the GK badge, tiny status dots, charts, and
+     the one headline result in each case study. Amber marks "before".
+   ============================================================ */
+
+:root {
+  /* The one accent. Every green in this theme reads from these, so the
+     accent can be swapped in one place. Emerald is the brand default. */
+  --pop: #34d07c;
+  --pop-hi: #4fe093;
+  --pop-lo: #27b56a;
+  --pop-rgb: 52, 208, 124;
+  --on-pop: #04140b;
+  --pop-ink: #0f6b41; /* the accent dark enough for small text on a light band */
+
+  --bg: #0a0f0d;
+  --bg-soft: #0c1210;
+  --surface: #111815;
+  --surface-2: #151d19;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+
+  --text: #f4f5f1;
+  --text-muted: #8a948d;
+  --text-faint: #868d85;
+
+  --accent: var(--pop);
+  --accent-dim: #8a948d; /* was a second green; now the quiet grey of the video's labels */
+  --accent-glow: rgba(var(--pop-rgb), 0.18);
+  --on-accent: var(--on-pop);
+  --before: #c08a52;
+  --before-ink: #c08a52;
+
+  /* Primary button: emerald, matching the green "Book a call" in the
+     case-study clips. It's the one filled green shape on each screen. */
+  --btn-bg: var(--pop);
+  --btn-ink: var(--on-pop);
+
+  --glass:
+    radial-gradient(120% 90% at 0% 0%, rgba(var(--pop-rgb), 0.05), transparent 55%),
+    linear-gradient(180deg, #151d19 0%, #0c1210 100%);
+  --rim: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  --lift: 0 30px 80px -30px rgba(0, 0, 0, 0.75), 0 10px 24px -12px rgba(0, 0, 0, 0.5);
+
+  --font-display: "Geist", "Inter", system-ui, sans-serif;
+  --font-body: "Geist", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+/* ---------- one environment behind the whole page ----------
+   The video's ground, fixed in place so scrolling feels like moving
+   across one surface rather than past stacked coloured bands. */
+html { background: #060908; }
+body { background: transparent; position: relative; }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 50% 38%, rgba(var(--pop-rgb), 0.055), transparent 70%),
+    radial-gradient(ellipse at 50% 50%, #0a0f0d 30%, #060908 100%);
+}
+/* A faint dot grid, the video's texture, fading out toward the edges. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(200, 230, 215, 0.07) 1px, transparent 1.4px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}
+
+/* Every section sits on that one ground, except Case Studies, which
+   keeps its cream band (Gautam's call, 2026-12-15) with the dark cards
+   sitting on it as before. See the block at the end of this file. */
+.testimonials,
+.process,
+.results .case-study {
+  --bg: #0a0f0d;
+  --bg-soft: #0c1210;
+  --surface: #111815;
+  --surface-2: #151d19;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text: #f4f5f1;
+  --text-muted: #8a948d;
+  --text-faint: #868d85;
+  --accent: var(--pop);
+  --accent-dim: #8a948d;
+  --accent-glow: rgba(var(--pop-rgb), 0.18);
+  --on-accent: var(--on-pop);
+  --before: #c08a52;
+}
+.testimonials,
+.process,
+.video-intro { background: transparent; }
+
+/* The old section glows are the green washes. The fixed ground above
+   replaces them. */
+.about-glow,
+.cta-glow-a,
+.cta-glow-b { display: none; }
+
+/* One soft pool of the accent behind the photo, so the first screen
+   carries the brand colour as light rather than as paint. */
+.hero-glow {
+  top: 0;
+  right: 2%;
+  width: 760px;
+  height: 760px;
+  background: radial-gradient(circle, rgba(var(--pop-rgb), 0.10) 0%, rgba(var(--pop-rgb), 0.03) 45%, transparent 70%);
+  filter: none;
+}
+
+/* Like the video's stat bar: the peak result is the one coloured figure. */
+.stat-strip .stat-chip:last-child .stat-num { color: var(--pop); }
+
+/* ---------- type ---------- */
+body { font-family: var(--font-body); }
+
+.hero-title,
+.section-title,
+.cta-title,
+.qualify-title,
+.expect-title,
+.process-card h3,
+.portfolio-gate-title,
+.case-head h3,
+h2, h3 {
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+/* Geist runs wider than Space Grotesk, so the size steps down a touch
+   to keep "₹1Cr+ in D2C revenue." on one line beside the photo. */
+.hero-title { letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(36px, 5vw, 62px); }
+.hero-title em { color: var(--text-muted); }
+
+.stat-num,
+.big-num,
+.metric-single,
+.metric-before-after,
+.float-value,
+.pricing-figure,
+.mw-stat-val {
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.brand,
+.tag-label,
+.btn { font-weight: 500; }
+
+/* Small labels: the video's spaced-out grey mono. */
+.mono-label,
+.eyebrow,
+.case-tag,
+.testimonial-source,
+.process-num,
+.expect-num {
+  font-family: var(--font-mono);
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+}
+.eyebrow,
+.case-tag,
+.testimonial-source { font-size: 11.5px; text-transform: uppercase; }
+
+/* Status dots stay green, at whisper size: the one green on most screens. */
+.results { --accent: var(--pop-ink); }
+.results .case-study { --accent: var(--pop); }
+.mw-dot.mw-dot-active { filter: drop-shadow(0 0 6px rgba(var(--pop-rgb), 0.7)); }
+.dot { width: 5px; height: 5px; box-shadow: 0 0 10px rgba(var(--pop-rgb), 0.55); }
+
+/* ---------- the GK badge, as in the video ---------- */
+.brand-mark {
+  background: linear-gradient(180deg, var(--pop-hi) 0%, var(--pop-lo) 100%);
+  color: var(--on-pop);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  box-shadow: 0 6px 20px -6px rgba(var(--pop-rgb), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- header ---------- */
+.site-header { background: rgba(8, 11, 10, 0.55); }
+.site-header.scrolled { background: rgba(8, 11, 10, 0.82); }
+
+/* ---------- buttons ---------- */
+.btn-primary {
+  background:
+    linear-gradient(var(--btn-bg), var(--btn-bg)) padding-box,
+    conic-gradient(
+      from calc(var(--shine-angle) - var(--shine-offset)),
+      transparent,
+      rgba(255, 255, 255, 0.5) var(--shine-percent),
+      #ffffff calc(var(--shine-percent) * 2),
+      rgba(255, 255, 255, 0.5) calc(var(--shine-percent) * 3),
+      transparent calc(var(--shine-percent) * 4)
+    ) border-box;
+  color: var(--btn-ink);
+  /* Lit like the GK badge in the video: a light top edge and a soft
+     emerald glow underneath. */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 30px -10px rgba(var(--pop-rgb), 0.55);
+}
+@media (hover: hover) {
+  .btn-primary:hover { --btn-bg: var(--pop-hi); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 14px 38px -10px rgba(var(--pop-rgb), 0.7); }
+}
+.btn-primary::after { background: radial-gradient(120% 150% at 50% 125%, rgba(255, 255, 255, 0.85), transparent 62%); }
+
+.btn-ghost { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.02); }
+.btn-ghost:hover,
+.footer-links a:hover,
+.lightbox-close:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.3); }
+
+.text-link,
+.case-read-more {
+  color: var(--text);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+.text-link:hover,
+.case-read-more:hover,
+.case-read-more:focus-visible { border-color: var(--text); color: var(--text); }
+
+/* ---------- glass cards ---------- */
+.hero-float-card,
+.hero-photo-card,
+.stat-strip,
+.case-study,
+.results .case-study,
+.testimonial-card,
+.process-card,
+.expect,
+.pricing-card,
+.cta-card,
+.metrics-widget,
+.portfolio-gate-card {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  box-shadow: var(--rim), var(--lift);
+}
+/* Long cards get a rounder corner, like the video's panels. */
+.case-study,
+.results .case-study,
+.cta-card { border-radius: 28px; }
+
+/* The stat strip drew its dividers by letting its own background show
+   through 1px gaps, but it also has side padding, which showed as two
+   pale bars at the ends. The strip is one glass panel now, and the
+   chips draw their own hairline dividers. */
+.stat-chip { background: transparent; }
+.stat-chip + .stat-chip { box-shadow: inset 1px 0 0 var(--border); }
+@media (max-width: 760px) {
+  .stat-chip:nth-child(3) { box-shadow: inset 0 1px 0 var(--border); }
+  .stat-chip:nth-child(4) { box-shadow: inset 1px 0 0 var(--border), inset 0 1px 0 var(--border); }
+}
+.case-metric { background: linear-gradient(180deg, #131a17 0%, #0d1311 100%); }
+
+.hero-photo-tag {
+  background: rgba(10, 15, 13, 0.62);
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: var(--rim);
+}
+
+/* No green left bars: the rim does the lifting now. */
+.case-study,
+.results .case-study { border-left: 1px solid var(--border); }
+.pricing-card { border-left: 1px solid var(--border); }
+.case-quote { border-left-color: rgba(255, 255, 255, 0.18); }
+
+@media (max-width: 640px) {
+  .results .case-study,
+  .case-study {
+    background-image: var(--glass);
+    background-color: #0c1210;
+    border-radius: var(--radius-lg);
+  }
+  .case-video::after { background: linear-gradient(180deg, transparent 0%, #131a17 82%, #131a17 100%); }
+}
+
+/* Testimonials: neutral shadow instead of a green halo. */
+.testimonial-card:hover,
+.process-card:hover { border-color: rgba(255, 255, 255, 0.16); }
+.testimonial-card:hover { box-shadow: var(--rim), 0 36px 90px -30px rgba(0, 0, 0, 0.85); }
+
+/* ---------- where green is allowed ----------
+   Figures are white by default. The one headline result in each case
+   study keeps the green, the way the video gives green to one figure. */
+.float-value,
+.metric-single,
+.metric-before-after .after,
+.stat-num { color: var(--text); }
+.metric-single .unit,
+.float-value em { color: var(--text-muted); }
+.big-num { color: var(--accent); }
+.metric-before-after .before { color: var(--before); }
+
+/* Case detail headings and the period menu were green text. */
+.case-detail h4 { color: var(--text); }
+.mw-period-option { color: var(--text-muted); }
+.mw-period-option[aria-selected="true"],
+.mw-period-option.active { background: rgba(255, 255, 255, 0.06); color: var(--text); }
+.step-num { color: var(--text-muted); }
+
+/* ---------- final call to action ---------- */
+/* The dot grid in the top corner of the final panel is gone: the panel
+   reads cleaner as plain glass. */
+.cta-dots { display: none; }
+
+/* ---------- the intro video meets the page ----------
+   The old fade painted the bottom of the clip into one flat colour, but
+   the page behind it is a soft gradient, so a line showed where the two
+   met. Fading the video itself to transparent lets it dissolve into
+   whatever ground is behind it, at any screen size. */
+.video-intro::after { display: none; }
+.video-intro-video {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 60%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 8%, #000 60%, transparent 100%);
+}
+
+/* ---------- light-section leftovers ----------
+   Proof-screenshot badges were styled for cream; on the dark ground
+   they keep the glass look. */
+.testimonials .proof-thumb-label,
+.testimonials .proof-thumb-zoom {
+  background: rgba(10, 15, 13, 0.72);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* The skip link is a focus aid, not decoration: keep it high-contrast. */
+.skip-link { background: var(--btn-bg); color: var(--btn-ink); }
+
+/* ---------- Case Studies: cream ground, video-style cards ----------
+   Only the section background changes back to style.css's cream. The
+   case cards keep this theme's frosted glass, with the shadow softened
+   so it reads as a lift on a light ground instead of a dark smudge. */
+.results .case-study {
+  box-shadow: var(--rim), 0 34px 70px -34px rgba(20, 24, 15, 0.45), 0 12px 24px -16px rgba(20, 24, 15, 0.3);
+  border-color: rgba(20, 24, 15, 0.12);
+}
+

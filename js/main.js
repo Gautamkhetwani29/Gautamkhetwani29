@@ -29,43 +29,8 @@
     });
   });
 
-  /* ---------------- Qualify form (static site: builds a mailto + logs to a Google Sheet) ---------------- */
-  // Paste your deployed Google Apps Script Web App URL here once it's set up (see setup notes).
-  const SHEET_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwq675jRYot5ghU8fmgBrWtzr0J-NB1WDo90VZT9dWwOFFnwckOCOMpcIwK2kAYTm38/exec";
-
-  const qualifyForm = document.getElementById("qualifyForm");
-  const qualifyNote = document.getElementById("qualifyNote");
-  if (qualifyForm && qualifyNote) {
-    qualifyForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const data = new FormData(qualifyForm);
-      const spend = data.get("spend").trim();
-      const roas = data.get("roas").trim();
-      const bottleneck = data.get("bottleneck").trim();
-      const site = data.get("site").trim();
-
-      if (SHEET_WEB_APP_URL) {
-        // Apps Script web apps don't return CORS headers for cross-origin requests,
-        // so this is fire-and-forget: we can't read the response, but the POST
-        // still reaches the script and gets logged.
-        fetch(SHEET_WEB_APP_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ spend, roas, bottleneck, site }),
-        }).catch(() => {});
-      }
-
-      const subject = encodeURIComponent(`Meta Ads fit check: ${site}`);
-      const body = encodeURIComponent(
-        `Monthly ad spend on Meta: ${spend}\nCurrent ROAS: ${roas}\nBiggest bottleneck: ${bottleneck}\nWebsite: ${site}`
-      );
-      window.location.href = `mailto:gautamkhetwani29@gmail.com?subject=${subject}&body=${body}`;
-
-      qualifyForm.hidden = true;
-      qualifyNote.hidden = false;
-    });
-  }
+  /* The booking form (questions, Google Sheet logging, embedded Calendly)
+     lives in js/booking-form.js. */
 
   /* ---------------- Scroll reveal (IntersectionObserver, GSAP-independent) ---------------- */
   const revealEls = Array.from(document.querySelectorAll(".reveal-up, .reveal-line"));

@@ -1946,11 +1946,30 @@ a { color: inherit; text-decoration: none; }
 
 .form-row { display: flex; flex-direction: column; gap: 6px; }
 .form-row label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   letter-spacing: 0.03em;
   color: var(--text-faint);
   text-transform: uppercase;
+}
+
+/* Turns the four fields into a numbered flow rather than a wall of
+   inputs, so "takes 30 seconds" reads as a small guided sequence. */
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  color: var(--accent-dim);
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
 }
 
 .phone-field { display: flex; gap: 8px; }
@@ -1995,27 +2014,76 @@ a { color: inherit; text-decoration: none; }
 }
 .qualify-note p { margin: 0 0 var(--space-3); color: var(--text-muted); font-size: 14.5px; }
 
-.pricing-hint {
-  border-left: 1px solid var(--border);
-  padding-left: var(--space-5);
+/* Was a plain left-border block of running text with the number buried
+   mid-sentence in a <strong>. Foregrounding the figure on its own line
+   is the actual change here -- the rest is the card treatment already
+   used for .testimonial-card and .case-metric elsewhere on the site. */
+.pricing-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
 }
-@media (max-width: 860px) {
-  .pricing-hint { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: var(--space-5); }
+.pricing-figure {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(21px, 2.4vw, 26px);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  margin: var(--space-3) 0 var(--space-2);
+  line-height: 1.2;
 }
-.pricing-hint p { color: var(--text-muted); font-size: 14.5px; line-height: 1.6; margin: 0; }
-.pricing-hint strong { color: var(--text); }
+.pricing-figure-sep { color: var(--text-faint); font-weight: 500; margin: 0 2px; }
+.pricing-figure-unit { font-size: 14.5px; color: var(--text-muted); font-weight: 500; margin-left: 4px; }
+.pricing-note { color: var(--text-muted); font-size: 14px; line-height: 1.6; margin: 0; }
 
 /* ============================================================
    FINAL CTA
    ============================================================ */
 .final-cta { padding: var(--space-8) 0 var(--space-9); }
 
+/* The card carries its own dot grid and two soft glows, the same
+   language as .hero-glow / .about-glow rather than the single inline
+   gradient it had before -- this is the site's last section, and it
+   was the one place that background language hadn't reached. Both
+   decorative layers sit behind a z-index:1 content wrapper, same
+   structure as .hero-inner / .about-inner. */
 .cta-card {
+  position: relative;
+  overflow: hidden;
   text-align: center;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-8) var(--space-5);
-  background: radial-gradient(circle at 50% 0%, rgba(42, 168, 102, 0.45), transparent 65%), var(--surface);
+  background: var(--surface);
+}
+
+.cta-dots {
+  position: absolute;
+  inset: 0;
+  color: rgba(255, 255, 255, 0.1);
+  mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 22%, black 78%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cta-glow-a,
+.cta-glow-b {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+}
+.cta-glow-a { top: -180px; left: -140px; width: 420px; height: 420px; }
+.cta-glow-b { bottom: -220px; right: -160px; width: 520px; height: 520px; }
+
+.cta-content {
+  position: relative;
+  z-index: 1;
 }
 
 .cta-title {
@@ -2032,6 +2100,24 @@ a { color: inherit; text-decoration: none; }
   max-width: 52ch;
   margin: 0 auto var(--space-5);
   font-size: 16px;
+}
+
+/* Recaps the same figures the hero opened with, right at the point of
+   the ask -- a deliberate bookend, not new numbers. */
+.cta-trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0 auto var(--space-6);
+}
+.cta-trust-item { display: flex; flex-direction: column; gap: 4px; }
+.cta-trust-item .stat-num { font-size: clamp(19px, 2.2vw, 24px); }
+.cta-trust-div { width: 1px; height: 30px; background: var(--border); flex-shrink: 0; }
+@media (max-width: 560px) {
+  .cta-trust { gap: var(--space-3); }
+  .cta-trust-div { display: none; }
 }
 
 /* ============================================================

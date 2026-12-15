@@ -23,9 +23,11 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/theme-video.css">
+<link rel="stylesheet" href="css/booking.css">
 </head>
 <body>
 
@@ -48,7 +50,7 @@
     </nav>
 
     <div class="header-actions">
-      <a class="btn btn-primary btn-sm" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener"><span>Book a Free Call</span></a>
+      <a data-open-booking class="btn btn-primary btn-sm" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener"><span>Book a Free Call</span></a>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -60,7 +62,7 @@
     <a href="#process">Process</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
-    <a class="btn btn-primary" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener"><span>Book a Free Call</span></a>
+    <a data-open-booking class="btn btn-primary" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener"><span>Book a Free Call</span></a>
   </div>
 </header>
 
@@ -113,6 +115,8 @@
   <!-- HERO -->
   <section class="hero" id="top">
     <div class="hero-glow" aria-hidden="true"></div>
+
+
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <p class="eyebrow reveal-up"><span class="dot"></span>META ADS FOR D2C &amp; ECOMMERCE BRANDS</p>
@@ -123,7 +127,7 @@
         <p class="hero-sub reveal-up">I run Meta Ads for D2C brands spending ₹1L–₹5L a month. Every number on this page comes straight from Ads Manager and Shopify, not written after the fact to fit a good story.</p>
 
         <div class="hero-cta reveal-up">
-          <a class="btn btn-primary btn-lg" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener">
+          <a data-open-booking class="btn btn-primary btn-lg" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener">
             <span>Book a Free Strategy Call
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5L13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </a>
@@ -791,55 +795,55 @@
   <section class="final-cta" id="contact">
     <div class="wrap">
       <div class="cta-card reveal-up">
-        <p class="mono-label center"><span class="dot"></span>LET'S TALK</p>
-        <h2 class="cta-title">Ready to turn ad spend into revenue you can point to?</h2>
-        <p class="cta-sub">Book a free 30-minute call. I'll look at your current account and tell you honestly whether I think I can move the needle. No generic pitch deck.</p>
+        <svg class="cta-dots" aria-hidden="true">
+          <defs><pattern id="cta-dots-pattern" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.5" fill="currentColor"/></pattern></defs>
+          <rect width="100%" height="100%" fill="url(#cta-dots-pattern)"/>
+        </svg>
+        <div class="cta-glow-a" aria-hidden="true"></div>
+        <div class="cta-glow-b" aria-hidden="true"></div>
 
-        <div class="qualify-split">
-          <div class="qualify-main">
-            <h3 class="qualify-title">Takes 30 seconds, then straight to booking.</h3>
-            <p class="qualify-sub">Answer 4 quick questions and I'll have context before we even get on a call. Prefer to skip this? <a class="text-link" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener">Book directly</a> instead.</p>
+        <div class="cta-content">
+          <p class="mono-label center"><span class="dot"></span>LET'S TALK</p>
+          <h2 class="cta-title">Ready to turn ad spend into revenue you can point to?</h2>
+          <p class="cta-sub">Book a free 30-minute call. I'll look at your current account and tell you honestly whether I think I can move the needle. No generic pitch deck.</p>
 
-            <form class="qualify-form" id="qualifyForm">
-              <div class="form-row">
-                <label for="qSpend">Current monthly ad spend on Meta</label>
-                <input type="text" id="qSpend" name="spend" placeholder="e.g. ₹2,00,000" required>
-              </div>
-              <div class="form-row">
-                <label for="qRoas">Current ROAS (roughly)</label>
-                <input type="text" id="qRoas" name="roas" placeholder="e.g. 1.8x" required>
-              </div>
-              <div class="form-row">
-                <label for="qBottleneck">Biggest bottleneck right now</label>
-                <select id="qBottleneck" name="bottleneck" required>
-                  <option value="" disabled selected>Select one</option>
-                  <option>Sales have plateaued and I don't know why</option>
-                  <option>Too dependent on one hero product</option>
-                  <option>Every time I scale spend, ROAS drops</option>
-                  <option>Ads have gone stale, results declining</option>
-                  <option>Meta says one thing, my bank account says another</option>
-                  <option>Something else</option>
-                </select>
-              </div>
-              <div class="form-row">
-                <label for="qSite">Website / store link</label>
-                <input type="url" id="qSite" name="site" placeholder="https://yourstore.com" required>
-              </div>
-              <button type="submit" class="btn btn-primary btn-lg qualify-submit">
-                <span>Continue to Book a Call
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5L13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-              </button>
-            </form>
-
-            <div class="qualify-note" id="qualifyNote" hidden>
-              <p>Thanks! I've opened an email with your answers ready to send. Once it's sent, go ahead and grab a time:</p>
-              <a class="btn btn-primary" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener"><span>Book Your Call Now</span></a>
+          <div class="cta-trust">
+            <div class="cta-trust-item">
+              <span class="stat-num">₹1Cr+</span>
+              <span class="stat-label">Revenue Generated</span>
+            </div>
+            <span class="cta-trust-div" aria-hidden="true"></span>
+            <div class="cta-trust-item">
+              <span class="stat-num">10+</span>
+              <span class="stat-label">Brand Partnerships</span>
+            </div>
+            <span class="cta-trust-div" aria-hidden="true"></span>
+            <div class="cta-trust-item">
+              <span class="stat-num">4.52x</span>
+              <span class="stat-label">Peak ROAS</span>
             </div>
           </div>
 
-          <div class="pricing-hint">
-            <span class="mono-label"><span class="dot"></span>HOW I CHARGE</span>
-            <p>Flat monthly retainer, typically starting around <strong>₹30,000–₹40,000/month</strong> depending on account complexity and scope. No % of spend, no surprise fees. You'll know the number before we start.</p>
+          <div class="qualify-split">
+            <div class="qualify-main">
+              <h3 class="qualify-title">Takes 30 seconds, then straight to booking.</h3>
+              <p class="qualify-sub">A few quick questions so I can tailor the call to your brand. Prefer to skip this? <a class="text-link" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener">Book directly</a> instead.</p>
+              <button type="button" class="btn btn-primary btn-lg qualify-open" data-open-booking>
+                <span>Continue to Book a Call
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5L13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </button>
+              <ul class="qualify-points">
+                <li>1:1 call with me, not a sales rep</li>
+                <li>Free, 30 minutes</li>
+                <li>An honest read on your account</li>
+              </ul>
+            </div>
+
+            <div class="pricing-card">
+              <span class="mono-label"><span class="dot"></span>HOW I CHARGE</span>
+              <p class="pricing-figure">₹30,000<span class="pricing-figure-sep">–</span>₹40,000<span class="pricing-figure-unit">/month</span></p>
+              <p class="pricing-note">Flat monthly retainer, depending on account complexity and scope. No % of spend, no surprise fees — you'll know the number before we start.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -927,5 +931,134 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="js/main.js" defer></script>
+<!-- Book-a-call pop-up (js/booking-form.js, css/booking.css) -->
+<dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle">
+  <button type="button" class="book-close" id="bookClose" aria-label="Close">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  </button>
+
+  <header class="book-head">
+    <p class="book-eyebrow"><span class="dot"></span>Free strategy call · 30 minutes</p>
+    <h2 class="book-title" id="bookTitle">Book a Free Strategy Call</h2>
+    <p class="book-sub" id="bookSub">Share a few details about your business and marketing goals so I can tailor our discussion to your brand.</p>
+  </header>
+
+  <div class="book-progress" id="bookProgress">
+    <ol class="book-bars" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+    <p class="book-step-label" aria-live="polite"><span id="bookStepNum">Step 1 of 6</span><span class="book-step-name" id="bookStepName">About your business</span></p>
+  </div>
+
+  <form class="book-form" id="bookForm" novalidate>
+    <fieldset class="book-step" data-name="About your business">
+      <legend>What is your role within the business?</legend>
+      <div class="book-grid">
+        <label class="book-opt"><input type="radio" name="role" value="Founder or Co-founder"><span>Founder or Co-founder</span></label>
+        <label class="book-opt"><input type="radio" name="role" value="Business Owner"><span>Business Owner</span></label>
+        <label class="book-opt"><input type="radio" name="role" value="Marketing Head or Manager"><span>Marketing Head or Manager</span></label>
+        <label class="book-opt"><input type="radio" name="role" value="E-commerce Manager"><span>E-commerce Manager</span></label>
+        <label class="book-opt"><input type="radio" name="role" value="Agency Owner or Consultant"><span>Agency Owner or Consultant</span></label>
+        <label class="book-opt"><input type="radio" name="role" value="Other" data-other><span>Other</span></label>
+      </div>
+      <div class="book-other" hidden>
+        <label class="book-field"><span>Your role</span><input type="text" name="roleOther" maxlength="80" placeholder="e.g. Head of Growth"></label>
+        <button type="button" class="btn btn-primary book-next"><span>Continue</span></button>
+      </div>
+    </fieldset>
+
+    <fieldset class="book-step" data-name="Advertising investment" hidden>
+      <legend>What is your current monthly advertising spend on Meta?</legend>
+      <div class="book-grid">
+        <label class="book-opt book-opt-wide"><input type="radio" name="spend" value="Not currently running Meta Ads"><span>Not currently running Meta Ads</span></label>
+        <label class="book-opt"><input type="radio" name="spend" value="Below ₹50,000"><span>Below ₹50,000</span></label>
+        <label class="book-opt"><input type="radio" name="spend" value="₹50,000 – ₹1 Lakh"><span>₹50,000 – ₹1 Lakh</span></label>
+        <label class="book-opt"><input type="radio" name="spend" value="₹1 Lakh – ₹3 Lakhs"><span>₹1 Lakh – ₹3 Lakhs</span></label>
+        <label class="book-opt"><input type="radio" name="spend" value="₹3 Lakhs – ₹5 Lakhs"><span>₹3 Lakhs – ₹5 Lakhs</span></label>
+        <label class="book-opt"><input type="radio" name="spend" value="₹5 Lakhs – ₹10 Lakhs"><span>₹5 Lakhs – ₹10 Lakhs</span></label>
+        <label class="book-opt"><input type="radio" name="spend" value="Above ₹10 Lakhs"><span>Above ₹10 Lakhs</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="book-step" data-name="Business objectives" hidden>
+      <legend>What is your primary objective with Meta Ads?</legend>
+      <div class="book-list">
+        <label class="book-opt"><input type="radio" name="objective" value="Increase revenue and online sales"><span>Increase revenue and online sales</span></label>
+        <label class="book-opt"><input type="radio" name="objective" value="Improve ROAS and overall profitability"><span>Improve ROAS and overall profitability</span></label>
+        <label class="book-opt"><input type="radio" name="objective" value="Reduce customer acquisition costs"><span>Reduce customer acquisition costs</span></label>
+        <label class="book-opt"><input type="radio" name="objective" value="Scale advertising spend profitably"><span>Scale advertising spend profitably</span></label>
+        <label class="book-opt"><input type="radio" name="objective" value="Improve creative strategy and ad performance"><span>Improve creative strategy and ad performance</span></label>
+        <label class="book-opt"><input type="radio" name="objective" value="Launch Meta Ads for the first time"><span>Launch Meta Ads for the first time</span></label>
+        <label class="book-opt"><input type="radio" name="objective" value="Other" data-other><span>Other</span></label>
+      </div>
+      <div class="book-other" hidden>
+        <label class="book-field"><span>Your objective</span><input type="text" name="objectiveOther" maxlength="120" placeholder="In a few words"></label>
+        <button type="button" class="btn btn-primary book-next"><span>Continue</span></button>
+      </div>
+    </fieldset>
+
+    <fieldset class="book-step" data-name="Service requirements" hidden>
+      <legend>What type of support are you looking for?</legend>
+      <div class="book-list">
+        <label class="book-opt"><input type="radio" name="support" value="Ongoing Meta Ads management"><span>Ongoing Meta Ads management</span></label>
+        <label class="book-opt"><input type="radio" name="support" value="One-time ad account audit"><span>One-time ad account audit</span></label>
+        <label class="book-opt"><input type="radio" name="support" value="Performance marketing consultation"><span>Performance marketing consultation</span></label>
+        <label class="book-opt"><input type="radio" name="support" value="Campaign setup and launch"><span>Campaign setup and launch</span></label>
+        <label class="book-opt"><input type="radio" name="support" value="Exploring potential opportunities"><span>Exploring potential opportunities</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="book-step" data-name="Contact information" hidden>
+      <legend>Please share your contact details.</legend>
+      <div class="book-fields">
+        <label class="book-field"><span>Full name</span><input type="text" id="bookName" name="name" autocomplete="name" required></label>
+        <label class="book-field"><span>Brand or company name</span><input type="text" id="bookBrand" name="brand" autocomplete="organization" required></label>
+        <label class="book-field"><span>Email address</span><input type="email" id="bookEmail" name="email" autocomplete="email" inputmode="email" required></label>
+        <div class="book-field">
+          <label for="bookPhone">WhatsApp number</label>
+          <div class="book-phone">
+            <select name="cc" id="bookCc" aria-label="Country code"><option value="+91" selected>+91</option><option value="+1">+1</option><option value="+44">+44</option><option value="+971">+971</option><option value="+61">+61</option><option value="+65">+65</option></select>
+            <input type="tel" id="bookPhone" name="phone" autocomplete="tel-national" inputmode="tel" required>
+          </div>
+        </div>
+        <label class="book-field book-field-wide"><span>Website or online store URL</span><input type="text" id="bookSite" name="site" autocomplete="url" inputmode="url" placeholder="yourbrand.com" required></label>
+      </div>
+      <p class="book-error" id="bookError" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-lg book-submit"><span>View Available Time Slots
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8h9M8.5 3.5L13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+    </fieldset>
+  </form>
+
+  <section class="book-cal" id="bookCal" hidden aria-labelledby="bookCalTitle">
+    <div class="book-cal-head">
+      <div>
+        <h3 id="bookCalTitle">Schedule Your Strategy Call</h3>
+        <p>Select a convenient date and time for our discussion.</p>
+      </div>
+      <p class="book-cal-who" id="bookCalWho"></p>
+    </div>
+    <div class="book-cal-frame" id="bookCalFrame">
+      <div class="book-cal-loading" id="bookCalLoading"><span class="book-spinner" aria-hidden="true"></span>Loading available times…</div>
+      <p class="book-cal-fallback" id="bookCalFallback" hidden>The calendar is taking longer than usual. <a id="bookCalFallbackLink" href="https://calendly.com/book-a-free-meta-ads-call/30min" target="_blank" rel="noopener">Open it in a new tab</a> instead.</p>
+    </div>
+  </section>
+
+  <section class="book-done" id="bookDone" hidden aria-labelledby="bookDoneTitle">
+    <span class="book-done-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 22 22" fill="none"><path d="M5 11.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <h3 id="bookDoneTitle">Your strategy call is confirmed.</h3>
+    <p>Thank you for scheduling a call. I look forward to learning more about your business and discussing how we can improve your Meta Ads performance.</p>
+    <p class="book-done-note" id="bookDoneNote"></p>
+    <button type="button" class="btn btn-primary btn-lg" id="bookDoneClose"><span>Done</span></button>
+  </section>
+
+  <footer class="book-foot">
+    <button type="button" class="book-back" id="bookBack" hidden>
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M11 7H3M6.5 3.5L3 7l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="bookBackLabel">Back</span>
+    </button>
+    <p class="book-privacy">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><rect x="2" y="5.5" width="8" height="5.5" rx="1.2" stroke="currentColor" stroke-width="1.2"/><path d="M4 5.5V4a2 2 0 014 0v1.5" stroke="currentColor" stroke-width="1.2"/></svg>
+      Your details stay private. No spam, ever.
+    </p>
+  </footer>
+</dialog>
+<script src="js/booking-form.js" defer></script>
 </body>
 </html>
