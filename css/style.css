@@ -592,6 +592,36 @@ a { color: inherit; text-decoration: none; }
   margin-bottom: var(--space-4);
 }
 
+/* On phones the two hero buttons stack at the full width of the text
+   above them, so their edges line up with the headline and paragraph
+   instead of sitting at two different widths. */
+@media (max-width: 560px) {
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+}
+
+/* Booking button after the case studies, centred under the last card. */
+.results-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-6);
+}
+@media (max-width: 560px) {
+  .results-cta .btn { width: 100%; justify-content: center; }
+}
+
+/* About: booking button first, portfolio PDF as the quieter action below. */
+.about-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+@media (max-width: 560px) {
+  .about-cta { align-items: stretch; }
+  .about-cta .btn { width: 100%; justify-content: center; }
+}
+
 /* hero visual */
 .hero-visual {
   position: relative;
