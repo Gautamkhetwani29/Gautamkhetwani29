@@ -60,9 +60,9 @@ src="https://www.facebook.com/tr?id=2801493300305449&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/theme-video.css">
-<link rel="stylesheet" href="css/booking.css">
+<link rel="stylesheet" href="css/style.css?v=20261218">
+<link rel="stylesheet" href="css/theme-video.css?v=20261218">
+<link rel="stylesheet" href="css/booking.css?v=20261218">
 </head>
 <body>
 
@@ -113,7 +113,7 @@ src="https://www.facebook.com/tr?id=2801493300305449&ev=PageView&noscript=1"
         // larger, at 1280x720, for a band about 390px wide. Same query the
         // stylesheet uses to shorten that band.
         var isNarrow = window.matchMedia("(max-aspect-ratio: 4/3)").matches;
-        var src = isNarrow ? "assets/video/hero-loop-mobile.mp4" : "assets/video/hero-loop.mp4";
+        var src = isNarrow ? "assets/video/hero-loop-mobile.mp4?v=20261218" : "assets/video/hero-loop.mp4?v=20261218";
 
         // The loop is decorative — 1.6MB on a desktop, 650KB on a phone —
         // so fetching it up front only starves the real content of
@@ -259,8 +259,8 @@ src="https://www.facebook.com/tr?id=2801493300305449&ev=PageView&noscript=1"
         <div class="case-video">
           <video class="case-video-el" muted loop playsinline preload="none" aria-hidden="true"
                  poster="assets/video/posters/nursery-brand.webp"
-                 data-video-desktop="assets/video/nursery-brand.mp4"
-                 data-video-mobile="assets/video/nursery-brand-mobile.mp4"></video>
+                 data-video-desktop="assets/video/nursery-brand.mp4?v=20261218"
+                 data-video-mobile="assets/video/nursery-brand-mobile.mp4?v=20261218"></video>
         </div>
         <div class="case-head" data-case-toggle="case-nursery" aria-controls="case-nursery-detail">
           <div>
@@ -481,8 +481,8 @@ src="https://www.facebook.com/tr?id=2801493300305449&ev=PageView&noscript=1"
         <div class="case-video">
           <video class="case-video-el" muted loop playsinline preload="none" aria-hidden="true"
                  poster="assets/video/posters/piu-snooze.webp"
-                 data-video-desktop="assets/video/piu-snooze.mp4"
-                 data-video-mobile="assets/video/piu-snooze-mobile.mp4"></video>
+                 data-video-desktop="assets/video/piu-snooze.mp4?v=20261218"
+                 data-video-mobile="assets/video/piu-snooze-mobile.mp4?v=20261218"></video>
         </div>
         <div class="case-head" data-case-toggle="case-piu" aria-controls="case-piu-detail">
           <div>
@@ -668,8 +668,8 @@ src="https://www.facebook.com/tr?id=2801493300305449&ev=PageView&noscript=1"
         <div class="case-video">
           <video class="case-video-el" muted loop playsinline preload="none" aria-hidden="true"
                  poster="assets/video/posters/basslila.webp"
-                 data-video-desktop="assets/video/basslila.mp4"
-                 data-video-mobile="assets/video/basslila-mobile.mp4"></video>
+                 data-video-desktop="assets/video/basslila.mp4?v=20261218"
+                 data-video-mobile="assets/video/basslila-mobile.mp4?v=20261218"></video>
         </div>
         <div class="case-head" data-case-toggle="case-basslila" aria-controls="case-basslila-detail">
           <div>
@@ -1061,7 +1061,7 @@ src="https://www.facebook.com/tr?id=2801493300305449&ev=PageView&noscript=1"
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="js/main.js" defer></script>
+<script src="js/main.js?v=20261218" defer></script>
 <!-- Book-a-call pop-up (js/booking-form.js, css/booking.css) -->
 <dialog class="book-dialog" id="bookDialog" aria-labelledby="bookTitle">
   <button type="button" class="book-close" id="bookClose" aria-label="Close">
@@ -1190,6 +1190,6 @@ src="https://www.facebook.com/tr?id=2801493300305449&ev=PageView&noscript=1"
     </p>
   </footer>
 </dialog>
-<script src="js/booking-form.js" defer></script>
+<script src="js/booking-form.js?v=20261218" defer></script>
 </body>
 </html>
