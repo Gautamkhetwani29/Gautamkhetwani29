@@ -1177,6 +1177,35 @@ a { color: inherit; text-decoration: none; }
 .case-quarter-box .q-label { color: var(--text-faint); font-size: 11px; margin-bottom: 4px; }
 .case-quarter-box .q-val { font-size: 15px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
 
+/* Quarterly figures table in the nursery case study. Scrolls sideways on
+   a phone rather than squeezing seven columns into 375px. */
+.case-table-wrap {
+  overflow-x: auto;
+  margin: var(--space-3) 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.case-table th,
+.case-table td {
+  padding: 8px 12px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.case-table th:first-child,
+.case-table td:first-child { text-align: left; }
+.case-table thead th { color: var(--text-faint); font-size: 11px; font-weight: 500; }
+.case-table tfoot td { border-bottom: 0; font-weight: 600; }
+.case-table-note { color: var(--text-faint); font-size: 11px; margin-left: 4px; }
+
 .case-quote {
   border-left: 2px solid var(--accent);
   padding-left: var(--space-3);

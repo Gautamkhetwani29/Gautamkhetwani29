@@ -98,7 +98,11 @@
       // so stop writing rather than finishing on top of it.
       if (el.dataset.locked === "1") return;
       const elapsed = now - start;
-      const t = Math.min(elapsed / duration, 1);
+      // rAF's timestamp can be a little earlier than the performance.now()
+      // taken above, so the first frame's elapsed time can be negative. Left
+      // unclamped, the cubic ease turns that into a large negative number and
+      // the first frame reads "₹-9Cr+" or "-40.61x" for an instant.
+      const t = Math.min(Math.max(elapsed / duration, 0), 1);
       const eased = 1 - Math.pow(1 - t, 3); // ease-out-cubic
       const value = target * eased;
       el.textContent = `${prefix}${fmt(value)}${suffix}`;
@@ -390,6 +394,7 @@
     const trend = document.getElementById("nurseryTrend");
     const trendPct = document.getElementById("nurseryTrendPct");
     const roasValue = document.getElementById("nurseryRoasValue");
+    const roasLabel = document.getElementById("nurseryRoasLabel");
     const spendVal = document.getElementById("nurserySpendVal");
     const cpaVal = document.getElementById("nurseryCpaVal");
     const revenueVal = document.getElementById("nurseryRevenueVal");
@@ -453,21 +458,26 @@
       const q = quarters[index];
       const roas = parseFloat(q.roas);
 
+      // Meta ROAS is the headline; blended (Shopify sales, all channels,
+      // over Meta spend) rides along in the label so the two are never
+      // read as one figure.
       roasValue.textContent = `${q.roas}x`;
+      roasLabel.textContent = `Meta ROAS, Selected Quarter (blended ${q.blended}x)`;
       spendVal.textContent = q.spend;
       cpaVal.textContent = q.cpa;
       revenueVal.textContent = q.revenue;
-      periodLabel.textContent = `${q.label}, 2025`;
-      tooltipVal.textContent = `${q.roas}x ROAS`;
-      tooltipLabel.textContent = `${q.label}, 2025`;
+      periodLabel.textContent = q.label;
+      tooltipVal.textContent = `${q.roas}x Meta ROAS`;
+      tooltipLabel.textContent = q.label;
 
+      trend.classList.remove("mw-trend-neutral", "mw-trend-down");
       if (index === 0) {
         trend.classList.add("mw-trend-neutral");
         trendPct.textContent = "Baseline";
       } else {
-        trend.classList.remove("mw-trend-neutral");
         const pct = Math.round(((roas - baselineRoas) / baselineRoas) * 100);
-        trendPct.textContent = `+${pct}%`;
+        if (pct < 0) trend.classList.add("mw-trend-down");
+        trendPct.textContent = `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
       }
 
       dots.forEach((dot) => {
@@ -541,7 +551,7 @@
       if (e.key === "Escape") closeMenu();
     });
 
-    selectQuarter(3);
+    selectQuarter(quarters.length - 1);
   })();
 
   /* ---------------- Piu Snooze monthly widget ----------------
@@ -549,14 +559,19 @@
      dropdown or click a point on the line, and the figures below follow.
 
      Kept as its own block rather than folded together with the nursery
-     one. They chart different things — revenue here, ROAS there — and a
-     shared abstraction would have to carry both, for one caller each. */
+     one. They chart different things — store sales here, Meta ROAS
+     there — and a shared abstraction would have to carry both, for one
+     caller each.
+
+     The first point is the average month of July–October 2025, before I
+     took over. The trend pill compares each month's store sales with
+     that average month, the same comparison as the +363% headline. */
   (() => {
     const widget = document.getElementById("piuWidget");
     if (!widget) return;
 
     const months = JSON.parse(widget.getAttribute("data-months"));
-    const baselineRoas = parseFloat(months[0].roas);
+    const baselineSales = months[0].sales;
     const VB_W = 300;
     const VB_H = 140;
 
@@ -632,27 +647,20 @@
       revenueValue.textContent = m.revenue;
       spendVal.textContent = m.spend;
       ordersVal.textContent = m.orders;
-      periodLabel.textContent = `${m.label} 2025`;
+      periodLabel.textContent = m.label;
       tooltipVal.textContent = m.revenue;
-      tooltipLabel.textContent = `${m.label} 2025`;
+      tooltipLabel.textContent = m.label;
 
       trend.classList.remove("mw-trend-neutral", "mw-trend-down");
 
-      if (m.roas === null) {
-        // September: no ads ran, so there is no return to divide.
-        roasVal.textContent = "—";
+      roasVal.textContent = `${m.roas}x`;
+      if (index === 0) {
         trend.classList.add("mw-trend-neutral");
-        trendPct.textContent = "No spend";
+        trendPct.textContent = "Baseline";
       } else {
-        roasVal.textContent = `${m.roas}x`;
-        if (index === 0) {
-          trend.classList.add("mw-trend-neutral");
-          trendPct.textContent = "Baseline";
-        } else {
-          const pct = Math.round(((parseFloat(m.roas) - baselineRoas) / baselineRoas) * 100);
-          if (pct < 0) trend.classList.add("mw-trend-down");
-          trendPct.textContent = `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
-        }
+        const pct = Math.round(((m.sales - baselineSales) / baselineSales) * 100);
+        if (pct < 0) trend.classList.add("mw-trend-down");
+        trendPct.textContent = `${pct > 0 ? "+" : "−"}${Math.abs(pct)}%`;
       }
 
       dots.forEach((dot) => {
@@ -725,7 +733,7 @@
       if (e.key === "Escape") closeMenu();
     });
 
-    selectMonth(4);
+    selectMonth(1);
   })();
 
   /* ---------------- Case-study intro videos ----------------
