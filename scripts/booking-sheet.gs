@@ -45,11 +45,23 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(10000); // two leads at the same moment never overwrite each other
   try {
-    const data = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    const raw = (e && e.postData && e.postData.contents) || "{}";
+    if (raw.length > 10000) return json_({ ok: true }); // nothing real is this large
+    const data = JSON.parse(raw);
+
+    // Bot trap: a hidden field people never see. Pretend it worked.
+    if (data.company_fax) return json_({ ok: true });
+    // A burst of submissions is a script hammering the address, not people.
+    if (overLimit_()) return json_({ ok: true });
 
     // Booking confirmation: forward to Meta only. No sheet row, no email.
     if (data.capiOnly) {
-      sendMetaEvent_(data);
+      if (data.capi && data.capi.event_name === "Schedule") sendMetaEvent_(data);
+      return json_({ ok: true });
+    }
+
+    // A lead needs at least a name and a plausible email address.
+    if (!String(data.name || "").trim() || !EMAIL_RE.test(String(data.email || "").trim())) {
       return json_({ ok: true });
     }
 
@@ -62,15 +74,28 @@ function doPost(e) {
     const row = headers.map((h) => (byName[h] ? safe_(byName[h](data)) : ""));
     sheet.appendRow(row);
 
-    if (NOTIFY_EMAIL && data.email) notify_(data);
+    if (NOTIFY_EMAIL) notify_(data);
     // After the row is saved, so a Meta hiccup can never lose a lead.
-    sendMetaEvent_(data);
+    if (data.capi && data.capi.event_name === "Lead") sendMetaEvent_(data);
     return json_({ ok: true });
   } catch (err) {
-    return json_({ ok: false, error: String(err) });
+    console.error("doPost failed: " + err); // details stay in the log, not the reply
+    return json_({ ok: false });
   } finally {
     lock.releaseLock();
   }
+}
+
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
+
+// At most 15 submissions in any 10 minutes, across everyone. Real leads
+// arrive a few a day; anything faster is automated.
+function overLimit_() {
+  const cache = CacheService.getScriptCache();
+  const key = "rate_" + Math.floor(Date.now() / 600000);
+  const n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 900);
+  return n > 15;
 }
 
 // Run this once from the Apps Script editor (pick it in the function
@@ -117,7 +142,7 @@ function notify_(d) {
   ];
   MailApp.sendEmail({
     to: NOTIFY_EMAIL,
-    replyTo: d.email,
+    replyTo: EMAIL_RE.test(String(d.email || "")) ? d.email : NOTIFY_EMAIL,
     subject: "New call request: " + (d.brand || d.name || "website lead") + (d.spend ? " (" + d.spend + ")" : ""),
     body: lines.join("\n"),
   });
@@ -142,15 +167,25 @@ function sendMetaEvent_(d) {
     const parts = String(d.name || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (parts[0]) user.fn = [sha256_(parts[0])];
     if (parts.length > 1) user.ln = [sha256_(parts[parts.length - 1])];
-    if (c.fbp) user.fbp = String(c.fbp);
-    if (c.fbc) user.fbc = String(c.fbc);
-    if (c.user_agent) user.client_user_agent = String(c.user_agent);
+    if (c.fbp) user.fbp = String(c.fbp).slice(0, 200);
+    if (c.fbc) user.fbc = String(c.fbc).slice(0, 500);
+    if (c.user_agent) user.client_user_agent = String(c.user_agent).slice(0, 500);
+
+    // Only the two events the site actually sends, only from the live
+    // site, and only with a recent timestamp. Anything else is someone
+    // trying to put fake conversions into the dataset.
+    if (["Lead", "Schedule"].indexOf(c.event_name) === -1) return;
+    const sourceUrl = String(c.event_source_url || "");
+    if (!/^https:\/\/(www\.)?gautamkhetwani\.com\//.test(sourceUrl)) return;
+    const now = Math.floor(Date.now() / 1000);
+    let eventTime = Number(c.event_time) || now;
+    if (eventTime > now + 60 || eventTime < now - 86400) eventTime = now;
 
     const event = {
       event_name: String(c.event_name),
-      event_time: Number(c.event_time) || Math.floor(Date.now() / 1000),
-      event_id: String(c.event_id),
-      event_source_url: String(c.event_source_url || ""),
+      event_time: eventTime,
+      event_id: String(c.event_id).slice(0, 100),
+      event_source_url: sourceUrl,
       action_source: "website",
       user_data: user,
       custom_data: { content_name: c.event_name === "Lead" ? "Strategy call form" : "Strategy call" },
