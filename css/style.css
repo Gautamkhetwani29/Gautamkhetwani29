@@ -1984,17 +1984,27 @@ a { color: inherit; text-decoration: none; }
 /* ============================================================
    QUALIFY (nested inside .cta-card)
    ============================================================ */
+/* One centred column, matching the heading, paragraph and stats above it:
+   the booking prompt first, then the pricing card beneath it. It used to
+   be two left-aligned columns of different heights under a centred
+   header, which left a gap inside the pricing card and ragged edges. */
 .qualify-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: var(--space-6);
   margin-top: var(--space-7);
   padding-top: var(--space-7);
   border-top: 1px solid var(--border);
+  text-align: center;
+}
+.qualify-split .pricing-card {
+  width: 100%;
+  max-width: 560px;
   text-align: left;
 }
 @media (max-width: 860px) {
-  .qualify-split { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-6); padding-top: var(--space-6); }
+  .qualify-split { gap: var(--space-5); margin-top: var(--space-6); padding-top: var(--space-6); }
 }
 
 .qualify-title {
