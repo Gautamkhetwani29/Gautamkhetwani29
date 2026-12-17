@@ -151,7 +151,7 @@ h2, h3 {
   letter-spacing: -0.025em;
 }
 /* Geist runs wider than Space Grotesk, so the size steps down a touch
-   to keep "₹1Cr+ in D2C revenue." on one line beside the photo. */
+   to keep "₹3.3Cr+ in client sales." on one line beside the photo. */
 .hero-title { letter-spacing: -0.035em; line-height: 1.02; font-size: clamp(36px, 5vw, 62px); }
 .hero-title em { color: var(--text-muted); }
 

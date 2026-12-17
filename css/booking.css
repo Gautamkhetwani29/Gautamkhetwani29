@@ -4,8 +4,8 @@
    ============================================================ */
 
 /* ---------- the section: heading, one line, one button ---------- */
-.qualify-main { display: flex; flex-direction: column; align-items: flex-start; }
-.qualify-main .qualify-sub { margin-bottom: var(--space-5); }
+.qualify-main { display: flex; flex-direction: column; align-items: center; }
+.qualify-main .qualify-sub { margin: 0 auto var(--space-5); }
 .qualify-open { min-width: min(100%, 300px); }
 
 .qualify-points {
@@ -14,6 +14,7 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 10px 22px;
   color: var(--text-muted);
   font-size: 14px;

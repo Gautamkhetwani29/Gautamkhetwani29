@@ -694,8 +694,8 @@ function drawLoader(
   });
 }
 
-const STAT_VALUES = ["₹1Cr+", "₹30L+", "10+", "4.52x"];
-const STAT_LABELS = ["Revenue Generated", "Ad Spend Managed", "Brand Partnerships", "Peak ROAS"];
+const STAT_VALUES = ["₹3.3Cr+", "₹88L+", "10+", "18,800+"];
+const STAT_LABELS = ["Client Sales", "Meta Ad Spend", "Brand Partnerships", "Orders & Registrations"];
 
 // Each glyph rises through a mask line, staggered. Only the real figure is
 // ever drawn, so no frame can show a number that isn't true (an odometer
@@ -766,6 +766,13 @@ function drawStats(ctx: Ctx, t: number, g: P, sans: string, L: number, p: Profil
 
   const vBase = p.statsCols === 4 ? 18 : 12;
   const lBase = p.statsCols === 4 ? 70 : 76;
+  // One shared size for the four figures, shrunk only if the longest one
+  // would crowd its cell.
+  const maxW = (p.statsCols === 4 ? geo.cellW : 420) * 0.8;
+  const valSize = Math.min(
+    92,
+    ...STAT_VALUES.map((sv) => (92 * maxW) / measure(ctx, sv, 92, 500, sans, -92 * 0.035)),
+  );
   geo.cells.forEach((c, i) => {
     const start = EV.statsRoll[i];
     const exit = vis(t, "stats", 0);
@@ -774,7 +781,7 @@ function drawStats(ctx: Ctx, t: number, g: P, sans: string, L: number, p: Profil
       STAT_VALUES[i],
       g.scx + c.x,
       g.scy + c.y + vBase,
-      92,
+      valSize,
       i === 3 ? C.accent : C.text,
       start,
       t,
@@ -809,7 +816,7 @@ function drawCompare(
   const top = g.scy - 290;
 
   const hs = 19 * L;
-  text(ctx, "ONE ACCOUNT · FIVE MONTHS", g.scx - 620 + 52, top + 50 + hs * 0.36 + v.dy, {
+  text(ctx, "ONE ACCOUNT · JUL 2025 – JAN 2026", g.scx - 620 + 52, top + 50 + hs * 0.36 + v.dy, {
     size: hs,
     family: mono,
     color: C.muted,
@@ -823,7 +830,7 @@ function drawCompare(
     const col = before ? C.amber : C.accent;
     // Chip, top right.
     const cs = 17 * L;
-    const label = before ? "BEFORE" : "AFTER · MONTH 5";
+    const label = before ? "BEFORE · JUL–OCT" : "AFTER · NOV–JAN";
     const lw = measure(ctx, label, cs, 400, mono, cs * 0.14);
     const cw = lw + 30 + 22;
     const chh = cs + 22;
@@ -852,8 +859,8 @@ function drawCompare(
     });
 
     const cols = [
-      { x: -300, label: "Purchase ROAS", val: before ? "1.12" : "4.21" },
-      { x: 300, label: "Cost per purchase", val: before ? "₹1,584" : "₹672" },
+      { x: -300, label: "Meta ROAS", val: before ? "1.12" : "3.18" },
+      { x: 300, label: "Cost per purchase", val: before ? "₹1,584" : "₹615" },
     ];
     cols.forEach((c, i) => {
       const cv = vis(t, "compare", 0.08 + i * 0.08);
