@@ -816,7 +816,7 @@ function drawCompare(
   const top = g.scy - 290;
 
   const hs = 19 * L;
-  text(ctx, "ONE ACCOUNT · FIVE MONTHS", g.scx - 620 + 52, top + 50 + hs * 0.36 + v.dy, {
+  text(ctx, "ONE ACCOUNT · JUL 2025 – JAN 2026", g.scx - 620 + 52, top + 50 + hs * 0.36 + v.dy, {
     size: hs,
     family: mono,
     color: C.muted,
@@ -830,7 +830,7 @@ function drawCompare(
     const col = before ? C.amber : C.accent;
     // Chip, top right.
     const cs = 17 * L;
-    const label = before ? "BEFORE" : "AFTER · MONTH 5";
+    const label = before ? "BEFORE · JUL–OCT" : "AFTER · NOV–JAN";
     const lw = measure(ctx, label, cs, 400, mono, cs * 0.14);
     const cw = lw + 30 + 22;
     const chh = cs + 22;
