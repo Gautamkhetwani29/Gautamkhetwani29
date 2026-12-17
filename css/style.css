@@ -1206,6 +1206,10 @@ a { color: inherit; text-decoration: none; }
 .case-table tfoot td { border-bottom: 0; font-weight: 600; }
 .case-table-note { color: var(--text-faint); font-size: 11px; margin-left: 4px; }
 
+/* One short reporting line under the results intro, and a small note under a case's chart */
+.results-note { color: var(--text-faint); font-size: 13px; max-width: 64ch; margin: var(--space-3) 0 0; }
+.case-note { color: var(--text-faint); font-size: 12.5px; line-height: 1.55; margin: var(--space-3) 0 var(--space-4); }
+
 .case-quote {
   border-left: 2px solid var(--accent);
   padding-left: var(--space-3);

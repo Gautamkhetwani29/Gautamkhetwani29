@@ -115,8 +115,8 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
 
   // Offer headline geometry, measured so the accent can underline the course.
   const OX = -590, OS = 56;
-  const preW = measure(ctx, "with a ", OS, 500, sans, -1.4);
-  const crsW = measure(ctx, "₹70,000 course", OS, 500, sans, -1.4);
+  const preW = measure(ctx, "with a four-month ", OS, 500, sans, -1.4);
+  const crsW = measure(ctx, "advanced course", OS, 500, sans, -1.4);
 
   const ak: { t: number; a: R }[] = [
     { t: 0, a: { x: 0, y: 0, w: 0, h: 0, r: 0 } },
@@ -227,7 +227,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     const v = vis(t, "title", 0.05), v2 = vis(t, "title", 0.15);
     eyebrow("title", "MUSIC ACADEMY · WEBINAR FUNNEL", -372, -88, true);
     T("Basslila", -372, 38 + v.dy, { size: 112, weight: 500, family: sans, color: C.text, ls: -3, alpha: v.a, blur: v.blur });
-    T("Meta Ads case study · their first paid campaign", -372, 92 + (L - 1) * 14 + v2.dy, { size: 26 * L, family: sans, color: C.muted, alpha: v2.a, blur: v2.blur });
+    T("Meta Ads case study · their first paid webinar", -372, 92 + (L - 1) * 14 + v2.dy, { size: 26 * L, family: sans, color: C.muted, alpha: v2.a, blur: v2.blur });
   }
 
   // Starting point
@@ -235,7 +235,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     eyebrow("start", "THE STARTING POINT", -590, -203, true);
     lines("start", -590, [-118, -46], [[["A real, engaged audience.", C.text]], [["No funnel.", C.amber]]], 64);
     body("start", -590, 12, ["Built over years through genuinely helpful content."], 30 * Lb, C.text);
-    const items = ["142K followers on Instagram, 1.4 lakh subscribers on YouTube", "Never run a paid campaign before", "No existing funnel and no past data to build from"];
+    const items = ["About 1.4 lakh subscribers on YouTube", "Never run a paid webinar before", "No existing funnel and no past data to build from"];
     const ex = easeInCubic((t - (nextAt("start") - 0.2)) / 0.16);
     items.forEach((s, i) => {
       const e = easeOutCubic((t - EV.bullets[i]) / 0.45);
@@ -251,16 +251,16 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     eyebrow("offer", "THE OFFER", OX, -236, false);
     lines("offer", OX, [-150, -84, -18], [
       [["A ₹499 webinar for serious learners,", C.text]],
-      [["with a ", C.text], ["₹70,000 course", C.accent]],
-      [["as the goal behind it.", C.text]],
+      [["with a four-month ", C.text], ["advanced course", C.accent]],
+      [["behind it.", C.text]],
     ], OS);
     const ss = 24 * Lb;
-    body("offer", OX, 40, ["The webinar is the front door.", "The course is where the revenue happens, over a call."], ss, C.muted);
+    body("offer", OX, 40, ["The webinar was the front door.", "Basslila’s team closed the course sales."], ss, C.muted);
     const fs = 18 * L;
     const ex = easeInCubic((t - (nextAt("offer") - 0.2)) / 0.16);
     let x = OX;
     const y = 40 + ss * 1.45 + 34;
-    ["₹499 webinar", "4.5 hours", "₹70,000 advanced course behind it"].forEach((c, i) => {
+    ["₹499 webinar", "4.5 hours", "4-month advanced course behind it"].forEach((c, i) => {
       const e = easeOutCubic((t - EV.chips[i]) / 0.4), a = e * (1 - ex);
       const cw = measure(ctx, c, fs, 400, mono, fs * 0.04) + 36, ch = fs + 26;
       if (a > 0.003) {
@@ -283,7 +283,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
       const hx = mx + knobX(t);
       const layer = (paper: boolean) => {
         const col = paper ? C.amber : C.accent;
-        const cs = 17 * L, label = paper ? "ON PAPER" : "COUNTING THE BACKEND";
+        const cs = 17 * L, label = paper ? "META-ATTRIBUTED" : "ALL SOURCES · ESTIMATE";
         const lw = measure(ctx, label, cs, 400, mono, cs * 0.14);
         const cw = lw + 52, chh = cs + 22, cxl = mx - 650 + 48, cyl = my - 280 + 54 - chh / 2;
         ctx.save();
@@ -296,9 +296,9 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
         ctx.restore();
         text(ctx, label, cxl + 30, cyl + chh / 2 + cs * 0.36 + v.dy, { size: cs, family: mono, color: paper ? C.amber : C.text, ls: cs * 0.14, alpha: v.a, blur: v.blur });
         const v2 = vis(t, "compare", 0.1);
-        T(paper ? "Meta’s own ROAS for this campaign" : "Total return on ₹43,210 spent", 0, -96 + v2.dy, { size: 28 * L, family: sans, color: C.muted, align: "center", alpha: v2.a, blur: v2.blur });
-        T(paper ? "1.15x" : "₹1,59,880", 0, 56 + v2.dy, { size: 150, weight: 500, family: sans, color: col, align: "center", ls: -5, alpha: v2.a, blur: v2.blur });
-        T(paper ? "Which on its own looks modest." : "↗ close to 3.7x spend → revenue", 0, 120 + (L - 1) * 10 + v2.dy, { size: 26 * Lb, family: paper ? sans : mono, color: paper ? C.text : C.accent, align: "center", alpha: v2.a, blur: v2.blur });
+        T(paper ? "Meta ROAS for this campaign" : "Estimated revenue, all sources", 0, -96 + v2.dy, { size: 28 * L, family: sans, color: C.muted, align: "center", alpha: v2.a, blur: v2.blur });
+        T(paper ? "1.15x" : "₹1,59,880+", 0, 56 + v2.dy, { size: 150, weight: 500, family: sans, color: col, align: "center", ls: -5, alpha: v2.a, blur: v2.blur });
+        T(paper ? "₹49,900 attributed on ₹43,210 spent" : "Webinar + client-reported course sales", 0, 120 + (L - 1) * 10 + v2.dy, { size: 26 * Lb, family: paper ? sans : mono, color: paper ? C.text : C.accent, align: "center", alpha: v2.a, blur: v2.blur });
       };
       ctx.save(); ctx.beginPath(); ctx.rect(hx, my - 300, 4000, 600); ctx.clip(); layer(true); ctx.restore();
       ctx.save(); ctx.beginPath(); ctx.rect(hx - 4000, my - 300, 4000, 600); ctx.clip(); layer(false); ctx.restore();
@@ -314,15 +314,15 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
 
   // Why the dashboard misses it
   {
-    eyebrow("why", "COUNTING THE BACKEND", -590, -150, true);
-    lines("why", -590, [-74, -8], [[["But 120+ people signed up, and two of them", C.text]], [["went on to join the ", C.text], ["₹70,000 program.", C.accent]]], 52);
-    body("why", -590, 66, ["Revenue that happens over a call, not on the ad,", "so Meta’s dashboard doesn’t capture it."], 26 * Lb, C.muted);
+    eyebrow("why", "ACROSS ALL SOURCES", -590, -150, true);
+    lines("why", -590, [-74, -8], [[["120+ people paid for the webinar,", C.text]], [["and two joined the ", C.text], ["advanced course.", C.accent]]], 52);
+    body("why", -590, 66, ["Course sales were reported by the client and closed by", "their team, so I don’t count them as an ad result."], 26 * Lb, C.muted);
   }
 
   // Metrics
   {
     const v = vis(t, "metrics", 0);
-    eyebrow("metrics", "WEBINAR FUNNEL TOTALS", -580, -190, false);
+    eyebrow("metrics", "META-ATTRIBUTED TOTALS", -580, -190, false);
     ctx.save();
     ctx.globalAlpha = v.a;
     ctx.fillStyle = "rgba(255,255,255,0.07)";
@@ -330,10 +330,10 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     ctx.fillRect(mx - 600, my + 62, 1200, 1.2);
     ctx.restore();
     const cells = [
-      { x: -325, y: -40, v: "104", l: "Meta-attributed sign-ups", c: C.text },
-      { x: 325, y: -40, v: "₹415", l: "Cost per attributed sign-up", c: C.text },
-      { x: -325, y: 160, v: "₹43,210", l: "Ad spend (campaign)", c: C.text },
-      { x: 325, y: 160, v: "₹1L+", l: "Backend course revenue", c: C.accent },
+      { x: -325, y: -40, v: "104", l: "Meta-attributed purchases", c: C.text },
+      { x: 325, y: -40, v: "₹415", l: "Cost per Meta purchase", c: C.text },
+      { x: -325, y: 160, v: "₹43,210", l: "Meta ad spend (campaign)", c: C.text },
+      { x: 325, y: 160, v: "1.15x", l: "Meta ROAS (₹49,900 attributed)", c: C.accent },
     ];
     const ex = easeInCubic((t - (nextAt("metrics") - 0.2)) / 0.16);
     cells.forEach((c, i) => {

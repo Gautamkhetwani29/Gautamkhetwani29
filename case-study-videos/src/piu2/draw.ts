@@ -223,7 +223,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     const x0 = -332;
     eyebrow("title", "SLEEPWEAR · D2C FASHION", x0, -88);
     T("Piu Snooze", x0, 38 + v.dy, { size: 112, weight: 500, family: sans, color: C.text, ls: -3, alpha: v.a, blur: v.blur });
-    T("Meta Ads case study · Jul – Nov 2025", x0, 92 + (L - 1) * 14 + v2.dy, { size: 26 * L, family: sans, color: C.muted, alpha: v2.a, blur: v2.blur });
+    T("Meta Ads case study · Nov 2025 – Jan 2026", x0, 92 + (L - 1) * 14 + v2.dy, { size: 26 * L, family: sans, color: C.muted, alpha: v2.a, blur: v2.blur });
   }
 
   // Problem
@@ -233,13 +233,13 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     eyebrow("problem", "THE PROBLEM", x0, -183);
     const hs = 80;
     const w1 = measure(ctx, "Stuck at ", hs, 500, sans, -2);
-    const w2 = measure(ctx, "₹22,400", hs, 500, sans, -2);
+    const w2 = measure(ctx, "₹22,478", hs, 500, sans, -2);
     const o = { size: hs, weight: 500, family: sans, ls: -2, alpha: v.a, blur: v.blur };
     T("Stuck at ", x0, -80 + v.dy, { ...o, color: C.text });
-    T("₹22,400", x0 + w1, -80 + v.dy, { ...o, color: C.amber });
+    T("₹22,478", x0 + w1, -80 + v.dy, { ...o, color: C.amber });
     T(" a month.", x0 + w1 + w2, -80 + v.dy, { ...o, color: C.text });
     T("Not failing. Just flat.", x0, -22 + v2.dy, { size: 34 * Lb, family: sans, color: C.muted, alpha: v2.a, blur: v2.blur });
-    const items = ["Twelve, thirteen orders a month", "The same creative running since who-knows-when", "A checkout not built for phones, where most customers shop"];
+    const items = ["Twelve, thirteen orders a month", "Meta spend that came and went", "No fast checkout for shoppers from the ads"];
     const ex = easeInCubic((t - (nextAt("problem") - 0.2)) / 0.16);
     items.forEach((s, i) => {
       const e = easeOutCubic((t - EV.bullets[i]) / 0.45);
@@ -314,11 +314,11 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     const v = vis(t, "result", 0.05);
     const x0 = -580;
     eyebrow("result", "ONE MONTH LATER", x0, -190);
-    T("Monthly revenue", x0, -112 + v.dy, { size: 32 * Lb, family: sans, color: C.muted, alpha: v.a, blur: v.blur });
+    T("Monthly store sales", x0, -112 + v.dy, { size: 32 * Lb, family: sans, color: C.muted, alpha: v.a, blur: v.blur });
     riseLeft(ctx, "₹1,04,106", mx + x0, my + 40, 140, C.accent, EV.valueRise, t, sans, v.a, v.blur);
     const ce = easeOutCubic((t - EV.chip) / 0.4) * v.a;
     if (ce > 0.003) {
-      const fs = 20 * L, label = "↗ +363% in 30 days";
+      const fs = 20 * L, label = "↗ +363% vs previous avg month";
       const lw = measure(ctx, label, fs, 400, mono, fs * 0.06);
       ctx.save();
       ctx.globalAlpha = ce;
@@ -337,12 +337,12 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     ctx.fillRect(mx + 250, my + BAR.base + 0.5, 300, 1.2);
     ctx.restore();
     const fs = 28;
-    T("₹22.4K", BAR.before, BAR.base - BAR.hb - 18 + v.dy, { size: fs * Lb, weight: 500, family: sans, color: C.amber, align: "center", alpha: v.a, blur: v.blur });
+    T("₹22.5K", BAR.before, BAR.base - BAR.hb - 18 + v.dy, { size: fs * Lb, weight: 500, family: sans, color: C.amber, align: "center", alpha: v.a, blur: v.blur });
     const ga = easeOutCubic((t - EV.barGrow - 0.25) / 0.4) * v.a;
     T("₹1.04L", BAR.after, BAR.base - BAR.ha - 18, { size: fs * Lb, weight: 500, family: sans, color: C.text, align: "center", alpha: ga });
     const ls = 16 * L;
-    T("BEFORE", BAR.before, BAR.base + 36, { size: ls, family: mono, color: C.faint, align: "center", ls: ls * 0.14, alpha: v.a });
-    T("AFTER", BAR.after, BAR.base + 36, { size: ls, family: mono, color: C.faint, align: "center", ls: ls * 0.14, alpha: v.a });
+    T("JUL–OCT AVG", BAR.before, BAR.base + 36, { size: ls, family: mono, color: C.faint, align: "center", ls: ls * 0.14, alpha: v.a });
+    T("NOV 2025", BAR.after, BAR.base + 36, { size: ls, family: mono, color: C.faint, align: "center", ls: ls * 0.14, alpha: v.a });
   }
 
   // Metrics
@@ -356,10 +356,10 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     ctx.fillRect(mx - 600, my + 62, 1200, 1.2);
     ctx.restore();
     const cells: { x: number; y: number; parts: [string, string][]; label: string }[] = [
-      { x: -325, y: -40, parts: [["1.12", C.amber], [" → ", C.faint], ["4.21", C.accent]], label: "Purchase ROAS" },
-      { x: 325, y: -40, parts: [["₹1,584", C.amber], [" → ", C.faint], ["₹672", C.accent]], label: "Cost per purchase" },
-      { x: -325, y: 160, parts: [["+364%", C.text]], label: "Website sessions" },
-      { x: 325, y: 160, parts: [["+400%", C.text]], label: "Orders placed" },
+      { x: -325, y: -40, parts: [["1.12", C.amber], [" → ", C.faint], ["3.18", C.accent]], label: "Meta ROAS, 3 months" },
+      { x: 325, y: -40, parts: [["₹1,584", C.amber], [" → ", C.faint], ["₹615", C.accent]], label: "Cost per Meta purchase" },
+      { x: -325, y: 160, parts: [["+414%", C.text]], label: "Avg. monthly store sales" },
+      { x: 325, y: 160, parts: [["72%", C.text]], label: "Of purchases from one catalogue campaign" },
     ];
     const ex = easeInCubic((t - (nextAt("metrics") - 0.2)) / 0.16);
     cells.forEach((c, i) => {

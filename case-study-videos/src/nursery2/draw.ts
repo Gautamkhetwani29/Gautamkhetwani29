@@ -72,21 +72,28 @@ const vis = (t: number, id: Id, delay = 0) => {
 // ---- geometry ----------------------------------------------------------------
 const TX0 = -555; // seasons left edge
 const TAB = (i: number) => ({ x: TX0 + 100 + i * 200, y: 52 });
+// Meta ROAS by quarter. Q1 2025 is the baseline before I joined; the last
+// point is a two-month partial quarter (Oct-Nov 2026).
 const Q = [
-  { q: "Q1", v: 2.09 },
-  { q: "Q2", v: 4.23 },
-  { q: "Q3", v: 4.44 },
-  { q: "Q4", v: 4.52 },
+  { q: "Q1 25", v: 1.93 },
+  { q: "Q2 25", v: 3.85 },
+  { q: "Q3 25", v: 3.85 },
+  { q: "Q4 25", v: 4.1 },
+  { q: "Q1 26", v: 3.56 },
+  { q: "Q2 26", v: 3.03 },
+  { q: "Q3 26", v: 2.48 },
+  { q: "Oct–Nov", v: 2.63 },
 ];
-const QX = [80, 240, 400, 560];
-const qy = (v: number) => 170 - ((v - 2.0) / 2.6) * 300;
+const N = Q.length;
+const QX = Q.map((_, i) => 60 + (i * 520) / (N - 1));
+const qy = (v: number) => 170 - ((v - 1.7) / 2.7) * 300;
 const lineY = (x: number) => {
   if (x <= QX[0]) return qy(Q[0].v);
-  for (let i = 0; i < 3; i++) if (x <= QX[i + 1]) {
+  for (let i = 0; i < N - 1; i++) if (x <= QX[i + 1]) {
     const p = (x - QX[i]) / (QX[i + 1] - QX[i]);
     return qy(Q[i].v) + (qy(Q[i + 1].v) - qy(Q[i].v)) * p;
   }
-  return qy(Q[3].v);
+  return qy(Q[N - 1].v);
 };
 
 type R = { x: number; y: number; w: number; h: number; r: number };
@@ -100,7 +107,7 @@ const cursorPts = () => [
   { t: EV.tabs[1] + 0.5, x: 430, y: 280 },
   { t: at("creative") + 0.3, x: 580, y: 260 },
   { t: EV.grab - 0.7, x: QX[0], y: qy(Q[0].v) },
-  { t: EV.dragStart, x: QX[3], y: qy(Q[3].v), w: 4.5, z: 1 },
+  { t: EV.dragStart, x: QX[N - 1], y: qy(Q[N - 1].v), w: 4.5, z: 1 },
   { t: EV.release + 0.4, x: 640, y: 320 },
   { t: at("metrics") + 0.3, x: 600, y: 330 },
   { t: at("outro") + 0.3, x: 420, y: 200 },
@@ -112,8 +119,8 @@ const CYK = CK("y");
 const held = (t: number) => clamp01((t - EV.grab) / 0.08) * (1 - clamp01((t - EV.release) / 0.1));
 const knobX = (t: number) => {
   if (t < EV.grab) return QX[0];
-  if (t < EV.release) return Math.min(QX[3], Math.max(QX[0], track(t, CXK)));
-  return QX[3];
+  if (t < EV.release) return Math.min(QX[N - 1], Math.max(QX[0], track(t, CXK)));
+  return QX[N - 1];
 };
 
 function leaf(ctx: CanvasRenderingContext2D, cx: number, cy: number, s: number, color: string, lw: number) {
@@ -170,7 +177,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     { t: EV.tabs[1], a: { ...TAB(2), w: 200, h: 64, r: 32 } },
     { t: at("creative"), a: { x: -580 + 4, y: 8, w: 8, h: 4, r: 2 } },
     { t: EV.underline, a: { x: -580 + CW1 / 2, y: 8, w: CW1, h: 4, r: 2 } },
-    { t: at("result"), a: { x: QX[3], y: qy(Q[3].v), w: 44, h: 44, r: 22 } },
+    { t: at("result"), a: { x: QX[N - 1], y: qy(Q[N - 1].v), w: 44, h: 44, r: 22 } },
     { t: at("metrics"), a: { x: -325, y: 32, w: 64, h: 5, r: 2.5 } },
     { t: at("outro"), a: { x: -375, y: 0, w: 150, h: 150, r: 38 } },
     { t: at("logoEnd"), a: { x: 0, y: 0, w: 0, h: 0, r: 0 } },
@@ -182,7 +189,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
   if (t >= at("result") && t < at("metrics")) {
     // On the chart the accent is the drag knob riding the ROAS line.
     const m = spring(t - at("result"), 20, 0.82);
-    const dx = (knobX(t) - QX[3]) * m, dy = (lineY(knobX(t)) - qy(Q[3].v)) * m;
+    const dx = (knobX(t) - QX[N - 1]) * m, dy = (lineY(knobX(t)) - qy(Q[N - 1].v)) * m;
     aL += dx; aR += dx; aT += dy; aB += dy;
   }
   const aw = Math.max(0, aR - aL), ah = Math.max(0, aB - aT), ax = (aL + aR) / 2, ay = (aT + aB) / 2;
@@ -261,7 +268,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     const x0 = -402;
     eyebrow("title", "PLANT NURSERY · HOME & GARDEN", x0, -88);
     T("D2C Nursery Brand", x0, 36 + v.dy, { size: 96, weight: 500, family: sans, color: C.text, ls: -2.6, alpha: v.a, blur: v.blur });
-    T("Meta Ads case study · Jan – Nov 2025", x0, 90 + (L - 1) * 14 + v2.dy, { size: 26 * L, family: sans, color: C.muted, alpha: v2.a, blur: v2.blur });
+    T("Meta Ads case study · Apr 2025 – Nov 2026", x0, 90 + (L - 1) * 14 + v2.dy, { size: 26 * L, family: sans, color: C.muted, alpha: v2.a, blur: v2.blur });
   }
 
   // Problem
@@ -272,7 +279,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     T("One hero product carried", x0, -110 + v.dy, { size: 70, weight: 500, family: sans, color: C.text, ls: -1.8, alpha: v.a, blur: v.blur });
     T("most of the sales.", x0, -36 + v.dy, { size: 70, weight: 500, family: sans, color: C.amber, ls: -1.8, alpha: v.a, blur: v.blur });
     T("It sold well, until it didn’t.", x0, 24 + v2.dy, { size: 32 * Lb, family: sans, color: C.text, alpha: v2.a, blur: v2.blur });
-    const items = ["Over ₹6.6L a month in ad spend, the largest account I manage", "Their long-time bestseller, Brazilian Wood, stopped converting", "One item asked to carry the whole year"];
+    const items = ["Up to ₹8.74L a month in Meta spend, my largest account", "Their long-time bestseller, Brazilian Wood, slowed down", "One item asked to carry the whole year"];
     const ex = easeInCubic((t - (nextAt("problem") - 0.2)) / 0.16);
     items.forEach((s, i) => {
       const e = easeOutCubic((t - EV.bullets[i]) / 0.45);
@@ -351,7 +358,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
   {
     const v = vis(t, "result", 0.05);
     const x0 = -590;
-    eyebrow("result", "OVER THE YEAR", x0, -225);
+    eyebrow("result", "OVER 20 MONTHS", x0, -225)
     T("Quarterly Meta Ads ROAS", x0, -150 + v.dy, { size: 30 * Lb, family: sans, color: C.muted, alpha: v.a, blur: v.blur });
     const kx = knobX(t);
     // Readout steps quarter by quarter, rising through a mask.
@@ -362,9 +369,9 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
       ctx.beginPath();
       ctx.rect(mx + x0 - 10, my + base - size * 0.95, 560, size * 1.2);
       ctx.clip();
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < N; i++) {
         const inP = i === 0 ? 1 : clamp01((kx - (QX[i] - 40)) / 40);
-        const outP = i === 3 ? 0 : clamp01((kx - (QX[i + 1] - 40)) / 40);
+        const outP = i === N - 1 ? 0 : clamp01((kx - (QX[i + 1] - 40)) / 40);
         const a = (inP - outP) * v.a;
         if (a <= 0.003 && !(i === 0 && outP < 1)) continue;
         const y = base + (1 - inP) * size * 0.9 - outP * size * 0.9;
@@ -375,7 +382,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     }
     const ce = easeOutCubic((t - EV.chip) / 0.4) * v.a;
     if (ce > 0.003) {
-      const fs = 20 * L, label = "↗ +116% up from 2.09x";
+      const fs = 20 * L, label = "↗ 3.16x Meta ROAS across 20 months";
       const lw = measure(ctx, label, fs, 400, mono, fs * 0.06);
       ctx.save();
       ctx.globalAlpha = ce;
@@ -390,10 +397,10 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
       ctx.save();
       ctx.globalAlpha = cv.a;
       ctx.fillStyle = "rgba(255,255,255,0.07)";
-      for (const gy of [qy(2.0), qy(3.3), qy(4.6)]) ctx.fillRect(mx + 40, my + gy, 560, 1);
+      for (const gy of [qy(2.0), qy(3.0), qy(4.0)]) ctx.fillRect(mx + 40, my + gy, 560, 1);
       // Area + line, revealed up to the knob.
       const pts: [number, number][] = [[QX[0], qy(Q[0].v)]];
-      for (let i = 1; i < 4; i++) if (QX[i] <= kx) pts.push([QX[i], qy(Q[i].v)]);
+      for (let i = 1; i < N; i++) if (QX[i] <= kx) pts.push([QX[i], qy(Q[i].v)]);
       if (kx > pts[pts.length - 1][0]) pts.push([kx, lineY(kx)]);
       const ag = ctx.createLinearGradient(0, my - 130, 0, my + 170);
       ag.addColorStop(0, "rgba(52,208,124,0.22)"); ag.addColorStop(1, "rgba(52,208,124,0)");
@@ -407,16 +414,17 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
       pts.forEach(([x, y], i) => (i ? ctx.lineTo(mx + x, my + y) : ctx.moveTo(mx + x, my + y)));
       ctx.strokeStyle = C.accent; ctx.lineWidth = 3.5; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.stroke();
       ctx.restore();
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < N; i++) {
         const reached = clamp01((kx - (QX[i] - 6)) / 24);
-        T(Q[i].q, QX[i], 214, { size: 17 * L, family: mono, color: C.faint, align: "center", ls: 2, alpha: cv.a });
+        T(Q[i].q, QX[i], 214, { size: 15 * L, family: mono, color: C.faint, align: "center", ls: 1, alpha: cv.a });
+        if (i === 0 || i === N - 1) T(i === 0 ? "baseline" : "partial", QX[i], 214 + 24 * L, { size: 13 * L, family: mono, color: C.faint, align: "center", ls: 1, alpha: cv.a * 0.8 });
         if (reached > 0.01) {
           ctx.save();
           ctx.globalAlpha = cv.a * reached;
           ctx.fillStyle = i === 0 ? C.amber : C.text;
           ctx.beginPath(); ctx.arc(mx + QX[i], my + qy(Q[i].v), 6, 0, Math.PI * 2); ctx.fill();
           ctx.restore();
-          T(Q[i].v.toFixed(2), QX[i], qy(Q[i].v) - 22 - (1 - reached) * 8, { size: 22 * Lb, weight: 500, family: sans, color: i === 0 ? C.amber : C.text, align: "center", alpha: cv.a * reached });
+          T(Q[i].v.toFixed(2), QX[i], qy(Q[i].v) - 22 - (1 - reached) * 8, { size: 20 * Lb, weight: 500, family: sans, color: i === 0 ? C.amber : C.text, align: "center", alpha: cv.a * reached });
         }
       }
     }
@@ -425,7 +433,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
   // Metrics
   {
     const v = vis(t, "metrics", 0);
-    eyebrow("metrics", "Q1 TO Q4", -580, -190);
+    eyebrow("metrics", "20 MONTHS", -580, -190);
     ctx.save();
     ctx.globalAlpha = v.a;
     ctx.fillStyle = "rgba(255,255,255,0.07)";
@@ -433,10 +441,10 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
     ctx.fillRect(mx - 600, my + 62, 1200, 1.2);
     ctx.restore();
     const cells = [
-      { x: -325, y: -40, a: "₹17.2L", b: "₹30.2L", label: "Quarterly revenue" },
-      { x: 325, y: -40, a: "₹516", b: "₹393", label: "Cost per acquisition" },
-      { x: -325, y: 160, a: "1,723", b: "1,911", label: "Orders per quarter" },
-      { x: 325, y: 160, a: "₹970", b: "₹1,563", label: "Avg. order value" },
+      { x: -325, y: -40, a: "₹3.71L", b: "₹26.78L", label: "Monthly store sales, Apr 2025 → Oct 2026" },
+      { x: 325, y: -40, a: "1.93x", b: "3.16x", label: "Meta ROAS, Q1 2025 → 20 months" },
+      { x: -325, y: 160, a: "", b: "18,528", label: "Shopify orders, 20 months" },
+      { x: 325, y: 160, a: "", b: "₹3.28Cr", label: "Store sales, all channels" },
     ];
     const ex = easeInCubic((t - (nextAt("metrics") - 0.2)) / 0.16);
     cells.forEach((c, i) => {
@@ -444,7 +452,7 @@ export const draw = (ctx: CanvasRenderingContext2D, W: number, H: number, t: num
       const a = e * (1 - ex);
       if (a <= 0.003) return;
       const fs = 66;
-      const parts: [string, string][] = [[c.a, C.amber], [" → ", C.faint], [c.b, C.accent]];
+      const parts: [string, string][] = c.a ? [[c.a, C.amber], [" → ", C.faint], [c.b, C.accent]] : [[c.b, C.accent]];
       const ws = parts.map(([s]) => measure(ctx, s, fs, 500, sans, -1.8));
       let x = c.x - ws.reduce((q, r) => q + r, 0) / 2;
       parts.forEach(([s, col], j) => {

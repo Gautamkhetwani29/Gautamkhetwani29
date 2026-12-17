@@ -71,7 +71,7 @@ const Loop: React.FC<{ profile: Profile }> = ({ profile }) => {
       ),
     ])
       .then(async ([, , logos]) => {
-        await document.fonts.load(`500 40px ${geist.fontFamily}`, "₹1Cr+ Gautam");
+        await document.fonts.load(`500 40px ${geist.fontFamily}`, "₹3.3Cr+ Gautam");
         await document.fonts.load(`400 40px ${geist.fontFamily}`, "Search");
         await document.fonts.load(`400 40px ${geistMono.fontFamily}`, "META");
         setAssets({
