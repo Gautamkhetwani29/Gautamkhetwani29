@@ -1,6 +1,28 @@
-# Netlify response headers. HTML, CSS and JS keep the default
-# (always revalidate) so a deploy shows up straight away; images and
-# videos are big and rarely change, so repeat visits can reuse them.
+# Netlify response headers.
+#
+# Security: applied to every response. The Content-Security-Policy lists
+# every outside service the page really uses; anything else is refused.
+#   scripts  GSAP (cdnjs), Calendly, Google Analytics, Meta Pixel
+#   styles   Google Fonts, Calendly ('unsafe-inline' only for style
+#            attributes; inline <script> is not allowed anywhere)
+#   connect  the two Google Apps Script lead forms, GA4, Meta Pixel and
+#            the server endpoint the Pixel reports to
+#   frames   Calendly's booking calendar only; nobody may frame this site
+# If you add a new tool (chat widget, another tracker), add its domain
+# here or the browser will block it.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com https://assets.calendly.com https://www.googletagmanager.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.calendly.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.facebook.com https://*.google-analytics.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com https://connect.facebook.net https://*.on.aws; frame-src https://calendly.com https://*.calendly.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+# Caching. HTML keeps the default (always revalidate) so a deploy shows
+# up straight away. CSS, JS and videos are linked with a ?v= version, so
+# a new version is a new URL and long caching is safe.
 /assets/img/*
   Cache-Control: public, max-age=604800
 /assets/video/*

@@ -323,10 +323,14 @@
       const name = data.get("name").trim();
       const email = data.get("email").trim();
       const countryCode = data.get("countryCode").trim();
-      const phone = `${countryCode} ${data.get("phone").trim()}`;
+      const phoneNumber = data.get("phone").trim();
+      // Phone is optional; leave the column empty rather than "+91 ".
+      const phone = phoneNumber ? `${countryCode} ${phoneNumber}` : "";
       const profession = data.get("profession").trim();
+      // Hidden field only bots fill: skip the sheet, still open the PDF.
+      const isBot = !!(data.get("company_fax") || "").trim();
 
-      if (PORTFOLIO_SHEET_WEB_APP_URL) {
+      if (PORTFOLIO_SHEET_WEB_APP_URL && !isBot) {
         fetch(PORTFOLIO_SHEET_WEB_APP_URL, {
           method: "POST",
           mode: "no-cors",

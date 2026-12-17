@@ -1,0 +1,7 @@
+# Netlify publishes the whole repository. These folders are source files
+# for the site, not part of it: answer 404 instead of serving them.
+/scripts/*            /404.html  404!
+/case-study-videos/*  /404.html  404!
+/landing/*            /404.html  404!
+/prototype/*          /404.html  404!
+/preview-video.html   /404.html  404!

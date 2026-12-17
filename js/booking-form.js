@@ -84,8 +84,10 @@
   // Booking confirmations have no lead row to ride on, so they go on their
   // own. capiOnly tells the script to forward to Meta and add nothing to
   // the sheet.
+  // Server copies go to Meta only from the live site, never from
+  // localhost or a preview, so testing can't add fake events.
   const relayCapi = (a, block) => {
-    if (!SHEET_WEB_APP_URL) return;
+    if (!SHEET_WEB_APP_URL || !window.GK_TRACKING_LIVE) return;
     try {
       fetch(SHEET_WEB_APP_URL, {
         method: "POST",
@@ -354,8 +356,11 @@
     }
 
     const leadId = newEventId("lead");
+    // Hidden field a person never sees; bots fill it. Their submission is
+    // dropped quietly and they still see the calendar, so they learn nothing.
+    const isBot = !!(form.elements.company_fax && form.elements.company_fax.value);
 
-    if (SHEET_WEB_APP_URL) {
+    if (SHEET_WEB_APP_URL && !isBot) {
       // Apps Script web apps send no CORS headers, so this is fire and
       // forget: the response can't be read, but the row still gets logged.
       fetch(SHEET_WEB_APP_URL, {
@@ -374,7 +379,7 @@
           whatsapp: a.whatsapp,
           site: a.site,
           source: "booking-popup",
-          capi: capiBlock("Lead", leadId),
+          capi: window.GK_TRACKING_LIVE ? capiBlock("Lead", leadId) : undefined,
         }),
       }).catch(() => {});
     }
