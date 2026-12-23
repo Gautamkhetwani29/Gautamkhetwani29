@@ -1255,6 +1255,25 @@ a { color: inherit; text-decoration: none; }
 .case-table tfoot td { border-bottom: 0; font-weight: 600; }
 .case-table-note { color: var(--text-faint); font-size: 11px; margin-left: 4px; }
 
+/* Before-and-after version (Piu Snooze). The period column stays put while
+   the figures scroll on a phone, so each row keeps its label. Separate
+   borders, because collapsed ones let figures show at the pinned edge. */
+.case-table-ba { border-collapse: separate; border-spacing: 0; }
+.case-table-ba tbody th,
+.case-table-ba tfoot th { font-weight: 500; }
+.case-table-ba th:first-child { position: sticky; left: -2px; z-index: 1; background: var(--surface-2); }
+.case-table-ba .case-table-note { display: block; margin-left: 0; font-weight: 400; }
+.case-table-ba .ba-before th { color: var(--before); }
+.case-table-ba .ba-after th,
+.case-table-ba .ba-after td { font-weight: 600; border-bottom: 1px solid var(--border); }
+.case-table-ba .ba-change th { border-bottom: 0; font-weight: 600; }
+.case-table-ba .ba-change td { color: var(--accent); }
+@media (max-width: 640px) {
+  .case-table-ba th:first-child { padding-left: 14px; box-shadow: 1px 0 0 var(--border); }
+  .case-table-ba .case-table-note { white-space: normal; max-width: 15ch; line-height: 1.35; }
+}
+.case-detail .case-note { color: var(--text-faint); font-size: 12.5px; line-height: 1.55; }
+
 /* One short reporting line under the results intro, and a small note under a case's chart */
 .results-note { color: var(--text-faint); font-size: 13px; max-width: 64ch; margin: var(--space-3) 0 0; }
 .case-note { color: var(--text-faint); font-size: 12.5px; line-height: 1.55; margin: var(--space-3) 0 var(--space-4); }
