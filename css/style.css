@@ -1962,7 +1962,7 @@ a { color: inherit; text-decoration: none; }
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
   gap: var(--space-7);
-  align-items: center;
+  align-items: start;
 }
 @media (max-width: 860px) {
   .about-inner { grid-template-columns: 1fr; gap: var(--space-5); }
@@ -1982,6 +1982,12 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 860px) {
   .about-photo { max-width: 280px; margin: 0 auto; }
+}
+/* Side by side, the photo's top edge lines up with the capitals of the
+   heading: 42px clears the ABOUT label, 0.2 of the heading size (same
+   clamp as .section-title) clears the space above its letters. */
+@media (min-width: 861px) {
+  .about-photo { margin-top: calc(42px + 0.2 * clamp(28px, 4.2vw, 44px)); }
 }
 
 .about-text {
