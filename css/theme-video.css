@@ -173,7 +173,6 @@ h2, h3 {
 /* Small labels: the video's spaced-out grey mono. */
 .mono-label,
 .eyebrow,
-.case-tag,
 .testimonial-source,
 .process-num,
 .expect-num {
@@ -182,7 +181,6 @@ h2, h3 {
   color: var(--text-muted);
 }
 .eyebrow,
-.case-tag,
 .testimonial-source { font-size: 11.5px; text-transform: uppercase; }
 
 /* Status dots stay green, at whisper size: the one green on most screens. */
