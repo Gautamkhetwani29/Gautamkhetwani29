@@ -239,6 +239,11 @@ h2, h3 {
 .text-link:hover,
 .case-read-more:hover,
 .case-read-more:focus-visible { border-color: var(--text); color: var(--text); }
+/* The case study link is green so it reads as the next step, but stays a
+   plain underlined line rather than another button. */
+.case-read-more { color: var(--accent); border-bottom-color: rgba(var(--pop-rgb), 0.45); padding-bottom: 3px; }
+.case-read-more:hover,
+.case-read-more:focus-visible { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
 /* ---------- glass cards ---------- */
 .hero-float-card,

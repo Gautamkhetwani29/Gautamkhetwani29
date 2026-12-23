@@ -665,8 +665,9 @@ a { color: inherit; text-decoration: none; }
   flex-direction: column;
   gap: 2px;
 }
-.tag-label { font-family: var(--font-display); font-size: 14px; font-weight: 600; }
-.tag-sub { font-size: 12px; color: var(--text-muted); }
+/* Two short lines, so the caption fits beside the sleepwear card. */
+.tag-label { font-family: var(--font-display); font-size: 14px; font-weight: 600; line-height: 1.4; }
+.tag-line { display: block; }
 
 .hero-float-card {
   position: absolute;
@@ -680,23 +681,32 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.6);
 }
 .hero-float-1 { top: -6%; left: -13%; }
-.hero-float-1 .mono-label { font-size: 10px; letter-spacing: 0.1em; }
-.hero-float-2 { bottom: 6%; right: -10%; }
+/* Hangs off the lower right corner, over the shoulder and clear of the
+   face, mirroring how far the first card hangs off the upper left. */
+.hero-float-2 { bottom: -12%; right: -13%; }
+.hero-float-card .mono-label { font-size: 10px; letter-spacing: 0.1em; }
 @media (max-width: 500px) {
-  .hero-float-1 { left: -2%; }
-  /* The caption tag is wide enough on its own that this card can't sit
-     beside it at the same height, and the photo's face fills too much of
-     the frame to tuck it in above the tag either. Hang it mostly below the
-     photo's edge instead, the same way hero-float-1 already floats above
-     it — .hero-visual (its actual container) has overflow: visible, so
-     this doesn't get clipped. */
-  .hero-float-2 {
-    right: -2%;
-    bottom: -30%;
-    padding: 6px 10px;
-  }
-  .hero-float-2 .mono-label { font-size: 10px; }
-  .hero-float-2 .float-value { font-size: 15px; }
+  .hero-float-1 { left: -8%; }
+  .hero-float-2 { right: -8%; bottom: -14%; padding: 10px; }
+  .hero-visual .hero-float-2 .float-sub { letter-spacing: 0; }
+  .hero-float-2 .mono-label { margin-bottom: 8px; }
+  .hero-photo-tag { left: 10px; bottom: 10px; padding: 7px 10px; }
+  .tag-label { font-size: 11px; }
+}
+/* Too narrow for the two side by side: the card drops below the caption. */
+@media (max-width: 345px) {
+  .hero-visual { margin-bottom: var(--space-5); }
+  .hero-float-2 { bottom: -40%; }
+}
+
+/* A slow drift, in CSS so it runs off the main thread on phones too. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-float-card { animation: hero-float 2.8s ease-in-out infinite alternate; }
+  .hero-float-2 { animation-duration: 3.3s; animation-delay: -1.6s; }
+}
+@keyframes hero-float {
+  from { transform: translateY(5px); }
+  to { transform: translateY(-7px); }
 }
 
 /* Keep the label to one short line and put the qualifier beside the number,

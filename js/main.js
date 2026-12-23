@@ -148,7 +148,7 @@
     if (readMore) {
       readMore.textContent = isOpen
         ? "Hide the full case study ↑"
-        : "Read the full case study: problem, strategy, results ↓";
+        : "Read the full case study ↓";
     }
   }
 
@@ -348,9 +348,9 @@
   /* ---------------- Optional GSAP enhancement: subtle hero parallax ---------------- */
   window.addEventListener("load", () => {
     if (prefersReducedMotion) return;
-    // Phones skip these: a scroll-scrubbed glow and two endlessly bobbing
-    // cards keep JavaScript busy every frame, which shows up as stutter
-    // while scrolling on iPhones.
+    // Phones skip this: a scroll-scrubbed glow keeps JavaScript busy every
+    // frame, which shows up as stutter while scrolling on iPhones. The hero
+    // cards drift in CSS instead (see .hero-float-card).
     if (window.matchMedia("(max-width: 760px), (pointer: coarse)").matches) return;
     if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") return;
 
@@ -369,16 +369,6 @@
         },
       });
     }
-
-    gsap.utils.toArray(".hero-float-card").forEach((card, i) => {
-      gsap.to(card, {
-        y: i % 2 === 0 ? -10 : 10,
-        duration: 2.6 + i * 0.3,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
-    });
   });
 
   /* ---------------- Nursery quarter selector ---------------- */
