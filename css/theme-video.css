@@ -239,6 +239,11 @@ h2, h3 {
 .text-link:hover,
 .case-read-more:hover,
 .case-read-more:focus-visible { border-color: var(--text); color: var(--text); }
+/* The case study link is green so it reads as the next step, but stays a
+   plain underlined line rather than another button. */
+.case-read-more { color: var(--accent); border-bottom-color: rgba(var(--pop-rgb), 0.45); padding-bottom: 3px; }
+.case-read-more:hover,
+.case-read-more:focus-visible { color: var(--accent); border-color: var(--accent); text-decoration: none; }
 
 /* ---------- glass cards ---------- */
 .hero-float-card,
@@ -410,3 +415,19 @@ h2, h3 {
    shows straight away instead of fading in over an empty band; when the
    clip starts it picks up from that same frame. */
 .video-intro-video { opacity: 1; }
+
+/* ---------- laptop scale ----------
+   Laptops usually run Windows at 125-150%, which leaves a short window:
+   a case study video filled all of it and everything read oversized. The
+   page is drawn at 90% there. Big monitors, tablets and phones keep full
+   size, and so do low-density 1280-1366px screens, where the smallest
+   labels would get hard to read. */
+@media (min-width: 1200px) and (max-width: 1760px) and (min-resolution: 1.2dppx),
+       (min-width: 1400px) and (max-width: 1760px) {
+  html { zoom: 0.9; }
+  /* Same height on screen as before, so the intro video isn't cropped. */
+  .video-intro { height: clamp(444px, 64.4svh, 711px); }
+  /* Opened screenshots and the booking window stay at full size. */
+  .lightbox,
+  .book-dialog { zoom: 1.1111; }
+}
